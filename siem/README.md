@@ -2,7 +2,7 @@
 
 # SIEM правила для ML/AI-инцидентов
 
-> Версия: 1.2 · Проверено 2026-11-13
+> Версия: 1.3 · Проверено 2026-12-01 (добавлено ml-05; предыдущая проверка — 2026-11-13)
 
 Экспериментальные правила и заготовки ML-детектирования. Нужны local field mapping, enrichment и replay на событиях своей платформы:
 
@@ -20,6 +20,7 @@
 | ml-02 | Drift Anomaly (аномалия распределения модели) | [sigma/ml-02-drift-anomaly.yml](sigma/ml-02-drift-anomaly.yml) | [splunk/ml-02-drift-anomaly.spl](splunk/ml-02-drift-anomaly.spl) | [kuma/ml-02-drift-anomaly.xml](kuma/ml-02-drift-anomaly.xml) | [IR-01](../playbooks/IR-01-data-poisoning.md) |
 | ml-03 | Extraction Pattern (паттерн query-based извлечения) | [sigma/ml-03-extraction-pattern.yml](sigma/ml-03-extraction-pattern.yml) | [splunk/ml-03-extraction-pattern.spl](splunk/ml-03-extraction-pattern.spl) | [kuma/ml-03-extraction-pattern.xml](kuma/ml-03-extraction-pattern.xml) | [IR-02](../playbooks/IR-02-model-extraction.md) |
 | ml-04 | Artifact Exfiltration (вынос весов/моделей) | [sigma/ml-04-artifact-exfiltration.yml](sigma/ml-04-artifact-exfiltration.yml) | [splunk/ml-04-artifact-exfiltration.spl](splunk/ml-04-artifact-exfiltration.spl) | [kuma/ml-04-artifact-exfiltration.xml](kuma/ml-04-artifact-exfiltration.xml) | [IR-02](../playbooks/IR-02-model-extraction.md) |
+| ml-05 | Install-time code execution в AI-зависимости (`.pth`, malicious advisory, чтение credentials при установке) | [sigma/ml-05-python-startup-hook.yml](sigma/ml-05-python-startup-hook.yml) | [splunk/ml-05-python-startup-hook.spl](splunk/ml-05-python-startup-hook.spl) | [kuma/ml-05-python-startup-hook.xml](kuma/ml-05-python-startup-hook.xml) | [IR-06](../playbooks/IR-06-ai-supply-chain-compromise.md) |
 | llm-01 | Prompt Injection Attempt | [sigma/llm-01-injection-attempt.yml](sigma/llm-01-injection-attempt.yml) | [splunk/llm-01-injection-attempt.spl](splunk/llm-01-injection-attempt.spl) | [kuma/llm-01-injection-attempt.xml](kuma/llm-01-injection-attempt.xml) | [IR-03](../playbooks/IR-03-prompt-injection-campaign.md) |
 | llm-02 | Guardrails Bypass | [sigma/llm-02-guard-bypass.yml](sigma/llm-02-guard-bypass.yml) | [splunk/llm-02-guard-bypass.spl](splunk/llm-02-guard-bypass.spl) | [kuma/llm-02-guard-bypass.xml](kuma/llm-02-guard-bypass.xml) | [IR-03](../playbooks/IR-03-prompt-injection-campaign.md) |
 | llm-03 | System Prompt Leak в ответе | [sigma/llm-03-system-prompt-leak.yml](sigma/llm-03-system-prompt-leak.yml) | [splunk/llm-03-system-prompt-leak.spl](splunk/llm-03-system-prompt-leak.spl) | [kuma/llm-03-system-prompt-leak.xml](kuma/llm-03-system-prompt-leak.xml) | [IR-03](../playbooks/IR-03-prompt-injection-campaign.md) |
@@ -40,6 +41,7 @@
 | [agent-04 Sigma](sigma/agent-04-outcome-unknown.yml) / [SPL](splunk/agent-04-outcome-unknown.spl) | Reconciler публикует overdue unknown effect после timeout/cancel; необходимо readback целевой системы, не blind retry |
 | `agent-02`, `ml-03` Sigma | `calls_per_minute`, RPS/entropy/pattern scores и 24h counters вычисляет upstream. Condition оценивает **одно** enrichment-событие, а не автоматически коррелирует историю |
 | `llm-02` | Pre-guard allow + post-DLP block означает несогласованность защит. Если DLP успел заблокировать доставку, факта утечки ещё нет; нужны stream/tool/egress evidence |
+| `ml-05` | `diff.new_startup_hook` / `diff.review_status` формирует CI-шаг, сравнивающий wheel с предыдущей одобренной версией (новые `.pth`, `sitecustomize`, `usercustomize`); `package.advisory_type` — сверка версии с OSV / GHSA в registry proxy; `file.credential_store` — enrichment EDR по списку путей (`~/.azure`, `~/.aws`, `~/.config/gh`, `~/.docker/config.json`, `~/.kube/config`). Без этих шагов правило молчит: это coverage gap, а не отсутствие компрометации |
 | `ml-02`, `ml-03`, `ml-04` | Drift, похожий querying и большой GetObject — гипотезы, не доказательство poisoning/extraction/exfiltration; проверяются разрешённый контекст и целевой эффект |
 
 ID Sigma теперь UUID; прежние человекочитаемые ID сохранены в `name`, именах файлов и SPL detection. При импорте обновите внешние ссылки на UUID, чтобы не задвоить alert rules. Таксономические tags из ранних примеров не подтверждают актуальность MITRE/OWASP mapping: закрепите редакцию в локальном detection catalog.
@@ -88,7 +90,7 @@ sigma convert -t splunk siem/sigma/ml-03-extraction-pattern.yml
 
 ### Проверка эффекта, unknown и recovery
 
-Локальная проверка формы всех Sigma и 43 synthetic cases (approval/reconciliation и полная таблица 3-of-5):
+Локальная проверка формы всех Sigma и 50 synthetic cases (approval/reconciliation, полная таблица 3-of-5 и пары ml-05):
 
 ```bash
 uv run --no-project --with pysigma --with pysigma-backend-splunk python siem/tests/synthetic_replay.py
@@ -111,4 +113,4 @@ Alert хранит redacted evidence и IDs. При response не повторя
 - [playbooks/](../playbooks/): процедуры реагирования на каждое срабатывание.
 - [Глава 06. Operations Platform](../06-stage4-operations-platform.md): мониторинг и метрики.
 - [Глава 15. AI Incident Response](../15-ai-incident-response.md).
-- [Глава 23. MITRE ATLAS RU](../23-mitre-atlas-ru.md): маппинг на MITRE ATLAS v5.4.
+- [Глава 23. MITRE ATLAS RU](../23-mitre-atlas-ru.md): маппинг на закреплённый снимок MITRE ATLAS (content 2026.11). Tags `atlas.technique.*` в ранних правилах сверяйте с ним: с 2026.11 изменился смысл AML.T0018.000.

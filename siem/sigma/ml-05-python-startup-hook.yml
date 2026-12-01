@@ -1,0 +1,41 @@
+title: AI Dependency With Install-Time Code Execution
+id: c070595e-4ce6-50eb-a3b3-d498dc66b845
+name: ml-05-python-startup-hook
+status: experimental
+description: |
+  Признаки вредоносной зависимости AI/ML-стека (сценарий agent-framework 1.26.1/1.26.2,
+  17.11.2026): новый Python startup hook (.pth / sitecustomize / usercustomize) в
+  непроверенной версии пакета, установка версии с malicious advisory (OSV MAL-*,
+  GHSA malicious) или чтение хранилищ облачных / CI credentials процессом установки.
+  Поля diff.* и package.advisory_type вычисляет upstream-шаг CI или registry proxy,
+  file.credential_store — enrichment EDR. Правило оценивает одно обогащённое событие.
+author: MLSec Team
+date: 2026-12-01
+references:
+  - playbooks/IR-06-ai-supply-chain-compromise.md
+  - https://github.com/advisories/GHSA-764m-3ppc-5m73
+tags:
+  - attack.initial-access
+  - attack.t1195.001
+  - atlas.technique.t0010
+  - atlas.technique.t0148
+logsource:
+  product: build-pipeline
+  service: dependency-install
+detection:
+  selection_new_startup_hook:
+    event.category: 'package-artifact-diff'
+    diff.new_startup_hook: true
+    diff.review_status: 'unreviewed'
+  selection_known_malicious:
+    event.category: 'package-install'
+    package.advisory_type: 'malicious'
+  selection_install_credential_read:
+    event.category: 'process-file-access'
+    process.parent.role: 'package-install'
+    file.credential_store: true
+  condition: 1 of selection_*
+falsepositives:
+  - Легитимные .pth для namespace packages, editable installs и покрытия (coverage, setuptools) — review фиксирует пакет, версию и hash; одобренное изменение получает diff.review_status=approved
+  - Установщик, который законно читает конфигурацию реестра пакетов (pip.conf с токеном зеркала) — исключение ограничивается конкретным путём и identity
+level: critical

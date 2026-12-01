@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Illustrative pseudocode, NOT a KUMA resource export/import format.
+     Recreate and validate in your KUMA version. SOAR actions are design intent
+     requiring separate authorization and readback. -->
+<rule>
+  <name>ML-05 AI Dependency With Install-Time Code Execution</name>
+  <id>ml-05-python-startup-hook</id>
+  <severity>critical</severity>
+  <type>correlation</type>
+  <description>Новый .pth / sitecustomize в непроверенной версии AI-пакета, установка версии с malicious advisory или чтение хранилищ credentials процессом установки. Runbook: IR-06.</description>
+  <author>MLSec Team</author>
+  <date>2026-12-01</date>
+  <enabled>false</enabled>
+  <selectors>
+    <selector id="new_startup_hook">
+      <filter><and>
+        <eq field="DeviceEventCategory" value="package-artifact-diff"/>
+        <eq field="DeviceCustomString1" value="startup-hook-added"/>
+        <eq field="DeviceCustomString2" value="unreviewed"/>
+      </and></filter>
+    </selector>
+    <selector id="known_malicious">
+      <filter><and>
+        <eq field="DeviceEventCategory" value="package-install"/>
+        <eq field="DeviceCustomString3" value="malicious"/>
+      </and></filter>
+    </selector>
+    <selector id="install_credential_read">
+      <filter><and>
+        <eq field="DeviceEventCategory" value="process-file-access"/>
+        <eq field="DeviceCustomString4" value="package-install"/>
+        <eq field="DeviceCustomString5" value="credential-store"/>
+      </and></filter>
+    </selector>
+  </selectors>
+  <conditions>
+    <condition>
+      <any>
+        <selector>new_startup_hook</selector>
+        <selector>known_malicious</selector>
+        <selector>install_credential_read</selector>
+      </any>
+    </condition>
+  </conditions>
+  <actions>
+    <action type="create_incident">
+      <severity>critical</severity>
+      <category>ML-SUPPLY-CHAIN</category>
+      <playbook>IR-06</playbook>
+    </action>
+    <!-- Design intent only: block the version in the registry proxy after approval, then readback that the mirror rejects it. -->
+  </actions>
+</rule>

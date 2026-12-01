@@ -744,7 +744,7 @@ flowchart LR
         "Коммуникации и обязанности определить по последствиям и объекту, не только внутреннему Tier"
       ],
       "links": [
-        { "label": "Глава 23. MITRE ATLAS — AML.T0018", "href": "/ch/23-mitre-atlas-ru" }
+        { "label": "Глава 23. MITRE ATLAS — AML.T0147 / AML.T0018", "href": "/ch/23-mitre-atlas-ru" }
       ]
     },
     "leaf-quality": {

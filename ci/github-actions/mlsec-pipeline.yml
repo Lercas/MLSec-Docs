@@ -183,7 +183,7 @@ jobs:
 
       - name: Generate SBOM (CycloneDX)
         run: |
-          pip install "cyclonedx-bom==8.0.1"
+          pip install "cyclonedx-bom==9.0.2"
           cyclonedx-py requirements requirements.lock -o artifacts/sbom.cdx.json
 
       - name: Generate ML-BOM

@@ -6,13 +6,37 @@
 
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версионирование по [SemVer](https://semver.org/lang/ru/).
 
-<a id="unreleased-2026-11-16"></a>
+<a id="unreleased-2026-12-02"></a>
 
-## [Unreleased] - 2026-11-16
+## [Unreleased] - 2026-12-02
 
 <a id="added"></a>
 
 ### Added
+- MITRE ATLAS переведён на снимок v2026.11 (27.11.2026, format 6.2.0): в главе 23 — таблица миграции ID (AML.T0018 разделён: Poison AI Model → AML.T0147, Embed Malware → AML.T0148, смысл AML.T0018.000 сменился на Modify AI Model Weights; AML.T0067 переименован с новыми под-техниками), новые техники и case studies (в т. ч. ARTEX). Обновлены матрица ATLAS, главы 01 / 02 / 03 / 06 / 09 / 30, IR-01 / IR-02, шаблоны, FAQ, индекс и README. Все AML-ID корпуса проверены по YAML 2026.11; снимок сохранён в `.audit/content-refresh-20261201/`.
+- SIEM `ml-05-python-startup-hook` (Sigma / SPL / KUMA-псевдокод): новый `.pth` в непроверенной версии пакета, установка версии с malicious advisory, чтение хранилищ credentials процессом установки. Synthetic replay: 15 правил, 50 кейсов (+7 для ml-05).
+- Экспорты по текущей редакции: `executive/board-deck-2026-12.pptx` (16 слайдов), `executive/roi-calculator-2026-12.xlsx` (модель по roi-calculator.md с раздельными cash / risk-adjusted итогами, сценариями и sensitivity), `MATURITY-ASSESSMENT-2026-12.xlsx` (10 доменов, unknown / N/A, critical gaps). Исторические бинарники апреля сохранены без изменений.
+- Корневые чек-листы внедрения MLSec и Rilio дополнены вопросами по агентам / MCP, supply chain AI-зависимостей, изоляции кэшей, EU AI Act Art. 50 и 243-ФЗ.
+
+<a id="changed"></a>
+
+### Changed
+- CI-заготовки: cosign 3.1.4 → 3.1.6 (ужесточённый `verify`; новый `COSIGN_SHA256`), cyclonedx-bom 8.0.1 → 9.0.2 (редактирование credentials в URL; CLI проверен локально), codeql-action v4.39.3 → v4.39.5 по commit SHA. promptfoo оставлен на 0.125.1: в 0.126.0 изменено поведение `derivedMetrics`.
+- `board-deck.md`: регуляторные сроки 02.12.2026 (Art. 50(2), новые запреты Art. 5), Code of Practice, 243-ФЗ с 01.03.2027, ноябрьский supply-chain кейс.
+
+<a id="added-01122026"></a>
+
+### Added (01.12.2026)
+- Ежемесячная сверка живых материалов на 01.12.2026. CVE Watch: выборка NVD API за 14.11–01.12.2026 — llama.cpp ggml RPC (CVE-2026-137567, CVSS 9.8) и GGUF (CVE-2026-133710); vLLM до 0.33.0 (CVE-2026-130684/130685/130686) и межпользовательская утечка токенов (CVE-2026-137477); серия ZDI 0-day в загрузчиках PyTorch PT2 / AOTI / DCP (CVE-2026-136426…136433); LiteLLM Proxy (CVE-2026-135287, серия ZDI CVE-2026-136535…136540); MCP Python SDK OAuth issuer (CVE-2026-115563); reference MCP servers; Pomerium MCP token endpoint; Triton DoS; Gradio; автозапуск MCP из конфигурации репозитория в код-ассистентах (CVE-2026-137931/137932, CVE-2026-128115); вредоносные релизы `agent-framework` 1.26.1/1.26.2 (MAL-2026-20101). Scope мониторинга расширен на LLM-шлюзы, MCP и агентные фреймворки; источники — на OSV `MAL-*` и ZDI `0Day`.
+- Incident Log: компрометация `agent-framework` на PyPI (17.11.2026), GTIG AI Threat Tracker об автономном `exploit_agent` (16.11.2026), FBI FLASH-20261113-001 по ARTEX; два новых паттерна в таблице уроков.
+- `playbooks/IR-06-ai-supply-chain-compromise.md`: runbook на вредоносную зависимость, модель-артефакт или конфигурацию агента — разделение «скачано / установлено / исполнено», `.pth`-hooks, радиус секретов, пересборка вместо удаления пакета. Счётчики playbook-ов в README, индексе и executive обновлены до 6.
+- EU AI Act Art. 50: финальный Code of Practice on Transparency of AI-generated Content (10.06.2026; адекватность подтверждена Комиссией и AI Board) в матрице и главе 29, включая Measure 1.1 — не менее двух слоёв marking для подписантов (подписанные metadata и imperceptible watermark). Срок Art. 111(4) 02.12.2026 отмечен как наступающий.
+- Regulatory Timeline 1.4: сводка ближайших сроков, проекты постановлений Правительства к 243-ФЗ (ID на regulation.gov.ru, статус «Проект»), окончание комментариев к NIST SP 2400-102e2026 — 18.12.2026.
+- Валидатор: новый baseline paywall-маркеров `.audit/content-refresh-20261201/baseline-manifest.json` после перевода тизеров на бесплатный доступ (релиз 16.11.2026); прежний baseline сохранён.
+
+<a id="added-16112026"></a>
+
+### Added (16.11.2026)
 - Матрица OWASP LLM Top 10: таблица соответствия кодов 2025 → 2026 по исходникам редакции 2026 (порядок, переименование System Prompt Leakage в Hidden Context Exposure и расширение охвата четырёх пунктов). README, индекс и главы 09 / 10 ссылаются на неё вместо оговорки об отсутствии маппинга.
 - CI-заготовки (`ci/`): все actions закреплены по полному commit SHA текущих релизов, Node 20 (EOL) → 24 LTS, точные версии garak 0.17.1 / promptfoo 0.125.1 / cyclonedx-bom 8.0.1 / cosign 3.1.4 с проверкой `COSIGN_SHA256`. `aquasecurity/trivy-action@master` заменён закреплённым v0.36.0 после компрометации тегов в марте 2026 (CVE-2026-33634). Вызовы garak переведены на `--target_type/--target_name/--spec`; проба `xss`, переименованная в `web_injection`, исправлена в еженедельном red team.
 - YAML-примеры глав 05 / 12 / 25: модели переведены на текущие ID (`gpt-6.1-terra` вместо отключаемого 11.12.2026 `gpt-5-mini`, `gpt-6-luna` вместо `gpt-4.1`, Claude 5.5); добавлен `reasoning_effort: none`, без которого GPT-6 отклоняет `temperature`.
@@ -36,7 +60,7 @@
 - `examples/agents/`: README комплекта, offline semantic validator, положительные/отрицательные fixtures и временные сценарии Promtool.
 - Веб-reader дополнительных материалов с полными путями: разные README больше не ведут на корневой документ; файлы примеров скачиваются через проверку доступа. Неизвестные материалы и непроверенные PPTX/XLSX не публикуются автоматически.
 
-<a id="changed"></a>
+<a id="changed-2"></a>
 
 ### Changed
 - Главы 01 / 26 / 28: перечни моделей майского среза заменены текущими семействами (GPT-6, Claude 5, Gemini 4) со ссылками на каталоги поставщиков; в главе 26 иллюстративная таблица inject-resistance обезличена, потому что значения не были измерением названных моделей.
@@ -91,7 +115,7 @@
 - Восстановлен термин **DPO** (Direct Preference Optimization), повреждённый глобальной заменой на «Юрист», в главах 04/07/12; уточнены роли согласования (DPO/юридическая служба) для ПДн.
 - Исправлено ~30+ битых внутренних ссылок (последствие перенумерации глав), убран утёкший session-путь, опечатки и рассогласованные счётчики (36 глав, 10 доменов maturity).
 
-<a id="changed-2"></a>
+<a id="changed-3"></a>
 
 ### Changed
 - Полный рефреш версий моделей (Claude Opus 4.8, GPT-5.5, Gemini 3.1 Pro, Llama 4 / Muse Spark, YandexGPT 5.1 Pro, GigaChat Ultra) и инструментов (vLLM 0.22, PyTorch 2.12, Transformers 5.x, LangChain 1.x, MLflow 3.x, Triton 2.68, garak 0.15 → NVIDIA/garak, PyRIT 0.13 → microsoft/PyRIT, OPA v1.x, ModSecurity → Coraza) по состоянию на 2026-05.
@@ -123,7 +147,7 @@
 - **FAQ.md** - частые вопросы по внедрению MLSec (10 тематических групп).
 - **TAGS.md** - автогенерируемый перекрёстный указатель тегов по главам (114 тегов, 22 главы).
 
-<a id="changed-3"></a>
+<a id="changed-4"></a>
 
 ### Changed
 - 00-INDEX.md "Быстрые ссылки" дополнены указателями на templates/, compliance-matrices/, GLOSSARY, FAQ, TAGS.
@@ -146,7 +170,7 @@
 - Блок TL;DR в начале каждой главы.
 - Футер Previous/Next на всех главах.
 
-<a id="changed-4"></a>
+<a id="changed-5"></a>
 
 ### Changed
 - 22 главы вместо 24: объединение и удаление ранее опубликованных черновиков 13-14 (старых).
@@ -165,7 +189,7 @@
 - Проверенные регуляторные ссылки: 152-ФЗ, 187-ФЗ, 242-ФЗ, ПП 1119/127, Приказы ФСТЭК, Положения ЦБ, Приказ ФСБ 378.
 - TELEGRAM-POST.md - готовые варианты анонсов для Telegram.
 
-<a id="changed-5"></a>
+<a id="changed-6"></a>
 
 ### Changed
 - Убраны специфичные бренды российских СКЗИ, заменены на ссылки на реестр ФСБ.

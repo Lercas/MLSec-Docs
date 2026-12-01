@@ -68,7 +68,7 @@ AI может участвовать в customer support, fraud detection, ре�
 - Dashboards с DLP, drift, cost, safety.
 
 **IR**:
-- 5 playbook-ов под типы инцидентов (extraction, injection, agent breach, shadow AI, general).
+- 6 playbook-ов под типы инцидентов (data poisoning, extraction, injection, agent breach, shadow AI, supply chain).
 - Tabletop раз в квартал.
 - Notification SOP (РКН 24ч первичное + 72ч результаты расследования, ФинЦЕРТ, НКЦКИ/ГосСОПКА).
 
@@ -141,7 +141,7 @@ AI может участвовать в customer support, fraud detection, ре�
 
 **Пилот и решение:** до запуска зафиксировать candidate/baseline revisions, budget cap, duration, population и критерии. Отдельно показать API/protocol, correctness/policy, operations и customer utility. Safety или обязательный правовой fail блокирует расширение независимо от экономии. При отсутствии подтверждённой пользы — доработка / остановка, а не автоматически успешное внедрение.
 
-Методика и ограничения: [roi-calculator.md](roi-calculator.md). Существующий [XLSX](roi-calculator.md) не обновлён; его формулы / результат не являются проверкой новой методики.
+Методика и ограничения: [roi-calculator.md](roi-calculator.md). Рабочая модель — [roi-calculator-2026-12.xlsx](roi-calculator-2026-12.xlsx): итоги остаются «incomplete», пока не заданы inputs компании; результат модели не является проверкой эффекта программы.
 
 <a id="7-klucevye-resenia-dla-soveta"></a>
 

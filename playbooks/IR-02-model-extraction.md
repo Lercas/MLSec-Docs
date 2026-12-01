@@ -127,7 +127,7 @@ Model Extraction / Theft: несанкционированное восстан�
 
 Collection (AML.TA0009) отделяйте от Exfiltration (AML.TA0010): чтение объекта ещё не показывает, куда он ушёл. AML.TA0005 — Execution; AML.T0048 — External Harms. Для Craft Adversarial Data используется AML.T0043, но в этот инцидент её включают только при наблюдаемом создании adversarial inputs, а не по факту extraction.
 
-ID и смыслы сверены с [MITRE ATLAS v2026.10](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.10), проверка 13.11.2026. Матрица и дополнительные ветви — в [главе 23](../23-mitre-atlas-ru.md).
+ID и смыслы сверены с [MITRE ATLAS v2026.10](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.10), проверка 13.11.2026; наличие ID в [v2026.11](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11) повторно подтверждено 01.12.2026. Матрица и дополнительные ветви — в [главе 23](../23-mitre-atlas-ru.md).
 
 <a id="4-containment"></a>
 

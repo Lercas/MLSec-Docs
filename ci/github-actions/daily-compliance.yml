@@ -36,7 +36,7 @@ jobs:
 
       - name: Install tools
         run: |
-          pip install "cyclonedx-bom==8.0.1" "cyclonedx-python-lib==11.12.0"
+          pip install "cyclonedx-bom==9.0.2" "cyclonedx-python-lib==11.12.0"
           curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin
 
       - name: Generate SBOM (CycloneDX Python)
@@ -95,12 +95,12 @@ jobs:
         run: grype dir:. --output json > grype.json
 
       - name: Upload SARIF to GitHub Security
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: trivy-fs.sarif
 
       - name: Upload SARIF image
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: trivy-image.sarif
 

@@ -58,6 +58,16 @@ def main():
     for bits in product([False, True], repeat=5):
         event = {"event.category": "inference-request"} | {field: positive[i] if bits[i] else negative[i] for i, field in enumerate(fields)}
         check("ml-03-extraction-pattern", "signals-" + "".join(str(int(x)) for x in bits), event, sum(bits) >= 3)
+    # ml-05: each selection fires alone; reviewed hooks, clean advisories and non-install readers do not.
+    hook = {"event.category": "package-artifact-diff", "diff.new_startup_hook": True}
+    check("ml-05-python-startup-hook", "pth-unreviewed", hook | {"diff.review_status": "unreviewed"}, True)
+    check("ml-05-python-startup-hook", "pth-approved", hook | {"diff.review_status": "approved"}, False)
+    check("ml-05-python-startup-hook", "no-new-hook", {"event.category": "package-artifact-diff", "diff.new_startup_hook": False, "diff.review_status": "unreviewed"}, False)
+    check("ml-05-python-startup-hook", "malicious-advisory", {"event.category": "package-install", "package.advisory_type": "malicious"}, True)
+    check("ml-05-python-startup-hook", "vulnerability-advisory", {"event.category": "package-install", "package.advisory_type": "vulnerability"}, False)
+    cred = {"event.category": "process-file-access", "file.credential_store": True}
+    check("ml-05-python-startup-hook", "install-reads-credentials", cred | {"process.parent.role": "package-install"}, True)
+    check("ml-05-python-startup-hook", "cli-reads-credentials", cred | {"process.parent.role": "interactive-shell"}, False)
     print(json.dumps({"converted_sigma_rules": len(rules), "synthetic_cases": cases, "limits": "AST replay only; no field pipeline, rolling aggregation, Splunk/KUMA execution or SOAR action tested"}, ensure_ascii=False, indent=2))
 
 

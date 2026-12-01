@@ -116,15 +116,15 @@ ml-gate:
   before_script:
     - apt-get update && apt-get install -y jq curl
     - bash ci/scripts/install-opa.sh /tmp/mlsec-opa
-    - curl -fsSL -o /usr/local/bin/cosign https://github.com/sigstore/cosign/releases/download/v3.1.4/cosign-linux-amd64
-    - echo "${COSIGN_SHA256:?approved cosign v3.1.4 checksum required}  /usr/local/bin/cosign" | sha256sum -c -
+    - curl -fsSL -o /usr/local/bin/cosign https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-linux-amd64
+    - echo "${COSIGN_SHA256:?approved cosign v3.1.6 checksum required}  /usr/local/bin/cosign" | sha256sum -c -
     - chmod +x /usr/local/bin/cosign
   script:
     - python scripts/build_opa_input.py --model artifacts/model/ --reports reports/ --out model-input.json
     - /tmp/mlsec-opa eval -d opa/model-deployment.rego -d "${OPA_TRUST_DATA:?trusted verifier data file required}" -i model-input.json "data.ml.deployment.allow" > gate.json
     - jq -e '.result[0].expressions[0].value == true' gate.json
     - cosign sign-blob --key env://COSIGN_PRIVATE_KEY artifacts/model/model.safetensors --output-signature artifacts/model/model.safetensors.sig
-    - pip install "cyclonedx-bom==8.0.1"
+    - pip install "cyclonedx-bom==9.0.2"
     - cyclonedx-py requirements requirements.lock -o artifacts/sbom.cdx.json
     - python scripts/gen_mlbom.py --model artifacts/model/ --out artifacts/mlbom.cdx.json
   artifacts:

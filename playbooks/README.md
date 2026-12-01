@@ -2,7 +2,7 @@
 
 # IR Playbooks для ML/AI-инцидентов
 
-> Версия: 1.0 · Дата: 2026-04-22 · Tier: 1-4
+> Версия: 1.1 · Дата: 2026-12-01 (добавлен IR-06) · Tier: 1-4
 
 Готовые runbook-и для Incident Response команды (SOC L1/L2/L3) и MLSec Analyst. Для удобства работы сохранены фазы Preparation, Detection & Analysis, Containment, Eradication & Recovery, Post-Incident Activity. Это операционная структура runbook, а не буквальная структура актуального NIST SP 800-61 Rev. 3: редакция 2025 года встраивает IR в CSF 2.0.
 
@@ -17,6 +17,7 @@
 | 3 | Prompt Injection кампания | SEV2 | 1 час | [IR-03-prompt-injection-campaign.md](IR-03-prompt-injection-campaign.md) |
 | 4 | Agentic Breach | SEV1 | 15 мин | [IR-04-agentic-breach.md](IR-04-agentic-breach.md) |
 | 5 | Shadow AI Data Leak | SEV2 | 1 час | [IR-05-shadow-ai-leak.md](IR-05-shadow-ai-leak.md) |
+| 6 | AI Supply Chain Compromise (пакет, модель, конфигурация агента) | SEV1-SEV2 | 1 час | [IR-06-ai-supply-chain-compromise.md](IR-06-ai-supply-chain-compromise.md) |
 
 <a id="kak-ispol_zovat_"></a>
 
@@ -43,7 +44,7 @@
 
 **Приёмка восстановления**: IC подписывает решение только после проверки ограничений, целостности восстановленной версии и полезного разрешённого сценария. Неразрешённые внешние результаты записываются как `unknown` с owner и следующим сроком readback, а не как «отменено».
 
-Тематическая сверка: **13.11.2026**. Основа: [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final), [OWASP AI Agent Security](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html). Для MCP отдельно проверяйте согласованную редакцию: [Cancellation 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/cancellation) допускает гонку с завершением и не является гарантией отката внешнего действия. Эти условия применяются ко всем пяти runbook-ам.
+Тематическая сверка: **13.11.2026**. Основа: [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final), [OWASP AI Agent Security](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html). Для MCP отдельно проверяйте согласованную редакцию: [Cancellation 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/cancellation) допускает гонку с завершением и не является гарантией отката внешнего действия. Эти условия применяются ко всем шести runbook-ам; IR-06 добавлен и сверен 01.12.2026.
 
 - [Глава 15. AI Incident Response](../15-ai-incident-response.md) - процесс, таксономия, коммуникации.
 - [Глава 01 раздел 12](../01-overview-architecture.md#12-integrazia-s-korporativnoj-ib) - SIEM-правила и классификация.

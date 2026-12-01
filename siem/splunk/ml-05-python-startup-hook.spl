@@ -1,0 +1,14 @@
+index=ci_build sourcetype=package_artifact_diff earliest=-24h
+| where 'diff.new_startup_hook'="true" AND 'diff.review_status'="unreviewed"
+| eval detection="ml-05-new-startup-hook", severity="high"
+| table _time, detection, severity, package.name, package.version, package.sha256, diff.hook_files, ci.pipeline_id
+| append [
+    search (index=ci_build OR index=registry_proxy) sourcetype=package_install earliest=-24h
+    | where 'package.advisory_type'="malicious"
+    | eval detection="ml-05-malicious-advisory", severity="critical"
+    | table _time, detection, severity, host.name, package.name, package.version, package.advisory_id, ci.pipeline_id ]
+| append [
+    search index=edr earliest=-24h
+    | where 'event.category'="process-file-access" AND 'process.parent.role'="package-install" AND 'file.credential_store'="true"
+    | eval detection="ml-05-install-credential-read", severity="critical"
+    | table _time, detection, severity, host.name, process.command_line, file.path, user.name ]

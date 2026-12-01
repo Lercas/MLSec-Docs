@@ -8,7 +8,7 @@
 
 ## Быстрый старт
 
-- Готовые материалы для совета: [executive/one-pager.md](../executive/one-pager.md), [executive/summary.md](../executive/summary.md), [executive/board-deck.md](../executive/board-deck.md) (+ pptx), [executive/quick-start-ciso.md](../executive/quick-start-ciso.md), [executive/roi-calculator.xlsx](../executive/roi-calculator.md).
+- Готовые материалы для совета: [executive/one-pager.md](../executive/one-pager.md), [executive/summary.md](../executive/summary.md), [executive/board-deck.md](../executive/board-deck.md) (+ pptx), [executive/quick-start-ciso.md](../executive/quick-start-ciso.md), [executive/roi-calculator-2026-12.xlsx](../executive/roi-calculator-2026-12.xlsx).
 - Regulatory timeline: [continuous/regulatory-timeline.md](../continuous/regulatory-timeline.md).
 - Industry cases: [continuous/incident-log.md](../continuous/incident-log.md).
 
@@ -34,7 +34,7 @@
 
 9. **AI Literacy по ролям**. Разная глубина для руководителей, ML-инженеров, разработчиков, compliance. Фокус на prompt injection, ПДн, shadow AI, responsible use, deepfake awareness. См. [21. Люди и процесс](../21-people-process.md). Для deepfake training используйте кейсы из [continuous/incident-log.md](../continuous/incident-log.md) (Arup, Replit).
 
-10. **Метрики и отчётность для правления**. Полнота реестра систем и связанных BOM, % систем с пройденным Threat Modeling, количество DLP-инцидентов, time-to-detect и time-to-contain, бюджетные аномалии, MTTP для CVE. ROI-калькулятор: [executive/roi-calculator.xlsx](../executive/roi-calculator.md). См. [22. FinOps](../22-finops-ai.md), [15. IR](../15-ai-incident-response.md).
+10. **Метрики и отчётность для правления**. Полнота реестра систем и связанных BOM, % систем с пройденным Threat Modeling, количество DLP-инцидентов, time-to-detect и time-to-contain, бюджетные аномалии, MTTP для CVE. ROI-калькулятор: [executive/roi-calculator-2026-12.xlsx](../executive/roi-calculator-2026-12.xlsx). См. [22. FinOps](../22-finops-ai.md), [15. IR](../15-ai-incident-response.md).
 
 <a id="klucevye-regulatornye-ssylki"></a>
 
@@ -69,5 +69,5 @@
 - Ландшафт ИИ-систем (реестр, владельцы, связанные AI-BOM, Tier distribution).
 - Ключевые риски, critical gaps, неизвестные состояния и maturity score (по [MATURITY-ASSESSMENT.md](../MATURITY-ASSESSMENT.md) / xlsx).
 - Дорожная карта на 12 месяцев с бюджетом (см. [executive/board-deck.md](../executive/board-deck.md) слайды 9-13).
-- ROI и NPV (из [executive/roi-calculator.xlsx](../executive/roi-calculator.md)): расчёт по своим затратам, сценариям ущерба и чувствительности; универсального срока окупаемости нет.
+- ROI и NPV (из [executive/roi-calculator-2026-12.xlsx](../executive/roi-calculator-2026-12.xlsx)): расчёт по своим затратам, сценариям ущерба и чувствительности; универсального срока окупаемости нет.
 - Инциденты и near-miss за квартал (агрегация из [continuous/incident-log.md](../continuous/incident-log.md) + внутренние).

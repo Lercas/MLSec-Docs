@@ -2,22 +2,36 @@
 
 # Глава 23. MITRE ATLAS на русском языке
 
-> **Версия**: 1.2
-> **Дата тематической актуализации**: 2026-11-13
-> **Привязка к ATLAS**: content `2026.10`, format `6.1.0` (релиз от 28.10.2026)
+> **Версия**: 1.3
+> **Дата тематической актуализации**: 2026-12-01 (переход на ATLAS 2026.11; предыдущая — 2026-11-13)
+> **Привязка к ATLAS**: content `2026.11`, format `6.2.0` (релиз от 27.11.2026)
 > **Статус**: неофициальный перевод и адаптация
 
 <a id="disclaimer"></a>
 
 ## Disclaimer
 
-Это неофициальный русский обзор и адаптация MITRE ATLAS (Adversarial Threat Landscape for AI Systems). MITRE не участвовал в адаптации и не подтверждает её формулировки. Данные официального репозитория распространяются по [Apache License 2.0](https://github.com/mitre-atlas/atlas-data/blob/v2026.10/LICENSE). Собственные сценарии и таблицы ниже не являются официальным переводом всей базы.
+Это неофициальный русский обзор и адаптация MITRE ATLAS (Adversarial Threat Landscape for AI Systems). MITRE не участвовал в адаптации и не подтверждает её формулировки. Данные официального репозитория распространяются по [Apache License 2.0](https://github.com/mitre-atlas/atlas-data/blob/v2026.11/LICENSE). Собственные сценарии и таблицы ниже не являются официальным переводом всей базы.
 
 Источник истины: [atlas.mitre.org](https://atlas.mitre.org). При расхождениях приоритет у английского оригинала.
 
-Перевод ФБИТ ИТМО 2023 года ([Хабр](https://habr.com/ru/companies/spbifmo/articles/758972/)) относится к более раннему составу ATLAS. Здесь идентификаторы и английские названия сверены с [закреплённым релизом v2026.10](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.10), а не с неизменённым историческим fact sheet.
+Перевод ФБИТ ИТМО 2023 года ([Хабр](https://habr.com/ru/companies/spbifmo/articles/758972/)) относится к более раннему составу ATLAS. Здесь идентификаторы и английские названия сверены с [закреплённым релизом v2026.11](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11), а не с неизменённым историческим fact sheet.
 
-В этом снимке: **16 тактик, 129 техник, 92 под-техники, 44 митигации и 77 case studies**. Это число записей каталога, не доля атак, отраслевой бенчмарк или покрытие конкретной системы. Разделы 5–8 представляют выбранный обзор; полная база остаётся в оригинале.
+В этом снимке: **16 тактик, 137 техник, 98 под-техник, 44 митигации и 85 case studies**. Это число записей каталога, не доля атак, отраслевой бенчмарк или покрытие конкретной системы. Разделы 5–8 представляют выбранный обзор; полная база остаётся в оригинале.
+
+**Что изменилось в 2026.11 (сверено 01.12.2026)**. Семейство AML.T0018 разделено по способу воздействия, и **смысл части прежних ID изменился**:
+
+| Было в 2026.10 | Стало в 2026.11 | Что сделать с прежними разметками |
+|---|---|---|
+| AML.T0018 Manipulate AI Model | AML.T0018 Manipulate AI Model Artifact — прямое изменение сохранённого артефакта | Проверить, что речь именно об изменении артефакта, а не об обучении |
+| AML.T0018.000 Poison AI Model | **AML.T0147 Poison AI Model** с под-техниками .000 Training on Poisoned Data, .001 Training Process Tampering, .002 Model Update Poisoning. ID AML.T0018.000 теперь означает **Modify AI Model Weights** | Все старые разметки AML.T0018.000 пересмотреть вручную: отравление через обучение → AML.T0147.*, прямая правка весов → AML.T0018.000 |
+| T0018 `.002` Embed Malware | **AML.T0148 Embed Malicious Code in AI Artifacts**; прежняя под-техника `.002` семейства T0018 удалена | Перенести на AML.T0148 |
+| AML.T0018.003 Modify Prompt Construction Logic | AML.T0018.003 Modify AI Model Input/Output Processing (tokenizer, chat template, процессоры) | Проверить, что объект — компонент, поставляемый с моделью |
+| AML.T0067 LLM Trusted Output Components Manipulation; .000 Citations | AML.T0067 LLM Response Components Manipulation; .000 Source Attribution, новые .001 Links, .002 Action Summaries, .003 Recommended Actions | Уточнить под-технику по компоненту ответа |
+| AML.T0076 Corrupt AI Model | AML.T0076 Corrupt AI Model Files to Impair Scanning | Применять только к порче файла ради обхода сканера |
+| AML.T0016.004 AI Agent Tools | AML.T0016.004 Agentic AI | — |
+
+Новые техники: AML.T0146 Transform AI Model for Attack Development, AML.T0149 Manipulate AI Model at Runtime, аппаратные AML.T0150 Analyze AI Side Channels, AML.T0151 Induce Hardware Faults, AML.T0152 Activate Hardware Trojan, AML.T0153 Collect Data from Accelerator Memory и AML.T0017.004 Hardware Trojans. Среди новых case studies — две записи об ARTEX (AML.CS0083, AML.CS0084; ПО AML.S0038), утечка ответов ассистента по длине токенов (AML.CS0080), LeftoverLocals (AML.CS0081), GPUHammer (AML.CS0079) и RCE в ChromaDB через загрузку модели (AML.CS0078). Источник: [release notes v2026.11](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11).
 
 ---
 
@@ -53,14 +67,14 @@
 
 ATLAS развивается MITRE с участием сообщества; состав данных и подтверждающие материалы публикуются в официальном репозитории. В этой главе источником проверки является конкретный релиз, а не список организаций-участников.
 
-В [официальном README релиза](https://github.com/mitre-atlas/atlas-data/blob/v2026.10/README.md#versioning) описаны ежемесячные content updates. С версии `2026.05` различаются версия контента и версия формата: `2026.10` не означает format `2026.10`. На дату проверки 13.11.2026 использован content `2026.10` в format `6.1.0`.
+В [официальном README релиза](https://github.com/mitre-atlas/atlas-data/blob/v2026.11/README.md#versioning) описаны ежемесячные content updates. С версии `2026.05` различаются версия контента и версия формата: `2026.11` не означает format `2026.11`. На дату проверки 01.12.2026 использован content `2026.11` в format `6.2.0` (до этого — `2026.10` в `6.1.0`).
 
 **Характеристики выбранного снимка**:
 - 16 тактик (колонки матрицы, стадии атаки).
-- 129 техник (родительские записи без суффикса под-техники).
-- 92 под-техники (более конкретные варианты, связанные через `specializes`).
+- 137 техник (родительские записи без суффикса под-техники).
+- 98 под-техник (более конкретные варианты, связанные через `specializes`).
 - 44 митигации (меры противодействия).
-- 77 case studies: реальные инциденты и намеренные исследования/учения различаются полем `type`.
+- 85 case studies: реальные инциденты и намеренные исследования/учения различаются полем `type`.
 
 **Данные доступны в форматах**:
 - HTML на [atlas.mitre.org](https://atlas.mitre.org) для ручного изучения.
@@ -79,7 +93,7 @@ ATT&CK описывает атаки на классические ИТ-сист
 | Аспект | ATT&CK | ATLAS |
 |---|---|---|
 | Область | Классические ИТ | ML/AI системы |
-| Число тактик | Проверяется по выбранному домену и снимку ATT&CK | 16 в content 2026.10 |
+| Число тактик | Проверяется по выбранному домену и снимку ATT&CK | 16 в content 2026.11 |
 | Специфика AI | Initial Access, Execution и т. д. | AI Attack Adaptation, AI Model Access |
 | Примеры техник | Spear Phishing, DLL Injection | Poisoning, Evasion, Prompt Injection |
 | Атакуемый объект | Код, инфраструктура | Модель, данные, артефакты |
@@ -88,7 +102,7 @@ ATT&CK описывает атаки на классические ИТ-сист
 ATLAS не заменяет ATT&CK, а дополняет. В одном сценарии могут сочетаться классические шаги ATT&CK (фишинг, эксплуатация сервиса, компрометация CI/CD) и воздействие на данные, модель или агентные полномочия. Пропорция таких сценариев по каталогу не является оценкой распространённости атак.
 
 **Практика**: карта угроз AI-системы включает техники из обоих матриц. Например:
-- Initial Access в CI/CD (ATT&CK T1190) может привести к Manipulate AI Model (ATLAS AML.T0018) и его под-техникам.
+- Initial Access в CI/CD (ATT&CK T1190) может привести к Manipulate AI Model Artifact (ATLAS AML.T0018), Poison AI Model (AML.T0147) или Embed Malicious Code in AI Artifacts (AML.T0148).
 - Phishing (ATT&CK T1566) может открыть доступ к ML registry; последующие сбор и вывод данных размечаются отдельно по фактическому каналу и объекту.
 
 ---
@@ -146,7 +160,7 @@ graph TD
 | AML.TA0010 | Exfiltration (Эксфильтрация) | Передать информацию за разрешённую границу |
 | AML.TA0011 | Impact (Воздействие) | Нарушить доступность, целостность или причинить ущерб |
 
-Полный состав используемого здесь снимка смотрите в [релизе ATLAS v2026.10](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.10); веб-матрица доступна через [официальный сайт ATLAS](https://atlas.mitre.org/). При переходе к новой редакции отдельно проверяются изменения записей и связей.
+Полный состав используемого здесь снимка смотрите в [релизе ATLAS v2026.11](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11); веб-матрица доступна через [официальный сайт ATLAS](https://atlas.mitre.org/). При переходе к новой редакции отдельно проверяются изменения записей и связей.
 
 <a id="taktiki-atlas-spravocnik-po-16-taktikam"></a>
 
@@ -155,7 +169,7 @@ graph TD
 ```widget:flashcards
 {
   "id": "ch23-atlas-tactics",
-  "title": "MITRE ATLAS 2026.10 — тактики",
+  "title": "MITRE ATLAS 2026.11 — тактики",
   "description": "Цели противника по выбранному снимку. Порядок колонок не задаёт процедуру конкретной атаки; последовательность и ветвление читаются в case study.",
   "shuffle": false,
   "cards": [
@@ -286,7 +300,7 @@ graph TD
 
 ## 5. Обзорная матрица техник по тактикам
 
-Ниже выбранные техники снимка `2026.10`. Английские названия и принадлежность к тактике сверены по `achieves`; русская колонка — краткая адаптация. Это обзор, а не полный перечень 221 записи техник и под-техник. Одна техника может достигать нескольких тактических целей.
+Ниже выбранные техники снимка `2026.11`. Английские названия и принадлежность к тактике сверены по `achieves`; русская колонка — краткая адаптация. Это обзор, а не полный перечень 235 записей техник и под-техник. Одна техника может достигать нескольких тактических целей.
 
 <a id="51-reconnaissance-amlta0002"></a>
 
@@ -355,10 +369,14 @@ graph TD
 
 | ID | Техника | Суть |
 |---|---|---|
-| AML.T0018 | Manipulate AI Model | Манипуляция моделью |
-| AML.T0018.000 | Poison AI Model | Отравление модели |
+| AML.T0018 | Manipulate AI Model Artifact | Изменение сохранённого артефакта модели |
+| AML.T0018.000 | Modify AI Model Weights | Прямая правка весов в артефакте (до 2026.11 этот ID означал Poison AI Model) |
 | AML.T0018.001 | Modify AI Model Architecture | Изменение архитектуры модели |
+| AML.T0018.003 | Modify AI Model Input/Output Processing | Подмена tokenizer, chat template, пре-/постпроцессоров |
 | AML.T0020 | Training Data Poisoning | Отравление обучающих данных |
+| AML.T0147 | Poison AI Model | Отравление модели через обучение, процесс обучения или обновления (.000–.002) |
+| AML.T0148 | Embed Malicious Code in AI Artifacts | Исполняемый код в артефакте (pickle, PT2, GGUF и т. п.) |
+| AML.T0149 | Manipulate AI Model at Runtime | Изменение загруженной модели в памяти CPU/GPU |
 | AML.T0061 | LLM Prompt Self-Replication | Самовоспроизведение промпта |
 | AML.T0080 | AI Agent Context Poisoning | Отравление контекста агента |
 | AML.T0081 | Modify AI Agent Configuration | Изменение конфигурации агента |
@@ -431,7 +449,9 @@ graph TD
 | ID | Техника | Суть |
 |---|---|---|
 | AML.T0005 | Replicate AI Model Behavior | Воспроизведение поведения модели |
-| AML.T0018 | Manipulate AI Model | Манипуляция моделью при подготовке воздействия |
+| AML.T0018 | Manipulate AI Model Artifact | Изменение артефакта модели при подготовке воздействия |
+| AML.T0146 | Transform AI Model for Attack Development | Преобразование полученной модели в формат, удобный для разработки атаки |
+| AML.T0147 | Poison AI Model | Отравление модели для последующего воздействия |
 | AML.T0042 | Verify Attack | Проверка подготовленной атаки |
 | AML.T0043 | Craft Adversarial Data | Создание adversarial-данных |
 | AML.T0043.004 | Insert Backdoor Trigger | Включение backdoor-триггера во вход |
@@ -492,7 +512,7 @@ graph TD
 
 ## 6. Deep-dive: техники для LLM и GenAI
 
-Ниже выбранные техники LLM, RAG и агентов из снимка 2026.10. Приоритет определяется активами, доступом противника и возможным эффектом. Наличие ID в каталоге не доказывает, что техника применима к конкретному приложению или реализована в нём.
+Ниже выбранные техники LLM, RAG и агентов из снимка 2026.11. Приоритет определяется активами, доступом противника и возможным эффектом. Наличие ID в каталоге не доказывает, что техника применима к конкретному приложению или реализована в нём.
 
 <a id="kakoj-atlas-technique-opisyvaet-vas-incident-navigator"></a>
 
@@ -727,11 +747,11 @@ graph TD
     "leaf-output-manip": {
       "type": "leaf",
       "tone": "warn",
-      "title": "Downstream-инъекция; AML.T0067 — при манипуляции доверием",
-      "summary": "SQL/XSS или исполнение model output анализируются в принимающем компоненте. AML.T0067 — манипуляция доверенными компонентами ответа, а не универсальный ID любого output bug.",
+      "title": "Downstream-инъекция; AML.T0067 — при манипуляции компонентами ответа",
+      "summary": "SQL/XSS или исполнение model output анализируются в принимающем компоненте. AML.T0067 LLM Response Components Manipulation — манипуляция компонентами ответа (источники, ссылки, сводки действий, рекомендации), а не универсальный ID любого output bug.",
       "details": [
         "Проверить downstream parser, безопасный renderer и авторизацию действия",
-        "Фальшивая цитата/ссылка может относиться к AML.T0067",
+        "Фальшивая цитата — AML.T0067.000 Source Attribution, подменённая ссылка — AML.T0067.001 Links",
         "JSON Schema не делает URL, SQL или команду безопасной для исполнения"
       ]
     },
@@ -770,12 +790,12 @@ graph TD
     "leaf-supply-model": {
       "type": "leaf",
       "tone": "err",
-      "title": "AML.T0010.003 Model Repository / AML.T0018.000 Poison AI Model",
+      "title": "AML.T0010.003 Model Repository / AML.T0147 Poison AI Model / AML.T0148",
       "summary": "Различаются канал поставки модели и её последующая манипуляция/отравление. Подпись издателя сама по себе не доказывает безопасное поведение.",
       "details": [
         "Проверить источник, артефакт, среду загрузки и поведенческую приёмку",
         "Не считать pickle scanner, safetensors или GGUF абсолютной защитой",
-        "Если пользователь запускает вредоносный артефакт, отдельно рассмотреть AML.T0011"
+        "Исполняемый код в артефакте — AML.T0148; если пользователь запускает вредоносный артефакт, отдельно рассмотреть AML.T0011"
       ]
     },
     "leaf-poison": {
@@ -965,11 +985,11 @@ RAG-специфичные техники: Retrieval Content Crafting, RAG Poiso
 - LLM inner-source caching только подписанных зависимостей.
 - Developer training: проверять существование библиотеки перед установкой.
 
-<a id="68-amlt0067-llm-trusted-output-components-manipulation"></a>
+<a id="68-amlt0067-llm-response-components-manipulation"></a>
 
-### 6.8 AML.T0067. LLM Trusted Output Components Manipulation
+### <span id="68-amlt0067-llm-trusted-output-components-manipulation" aria-hidden="true"></span>6.8 AML.T0067. LLM Response Components Manipulation
 
-Противник меняет компоненты ответа так, чтобы они выглядели доверенными: цитаты, ссылки, метаданные найденного документа, язык рекомендации и предложенный следующий шаг. Для citations есть под-техника AML.T0067.000.
+Противник меняет компоненты ответа так, чтобы они выглядели доверенными: указание источника, ссылки, метаданные найденного документа, сводку выполненных действий и предложенный следующий шаг. С 2026.11 (прежнее название — LLM Trusted Output Components Manipulation) под-техники: AML.T0067.000 Source Attribution (ранее Citations), AML.T0067.001 Links, AML.T0067.002 Action Summaries — искажённый отчёт агента о том, что он сделал, AML.T0067.003 Recommended Actions.
 
 **Пример**: ответ ссылается на поддельное внутреннее правило и предлагает подтвердить отправку данных. Корректный JSON и убедительная цитата не доказывают ни существование правила, ни право на действие.
 
@@ -1272,7 +1292,7 @@ SQL/XSS-инъекция в принимающий компонент — отд
 {
   "id": "ch23-mitigations-coverage",
   "title": "Выбранные ATLAS-митигации: внутренний review",
-  "description": "Учебный список выбранных мер снимка 2026.10. Отметка фиксирует наличие свидетельства для review, а не процент защищённости, полное ATLAS coverage или соответствие закону.",
+  "description": "Учебный список выбранных мер снимка 2026.11. Отметка фиксирует наличие свидетельства для review, а не процент защищённости, полное ATLAS coverage или соответствие закону.",
   "scoreLabel": "Полнота выбранного списка",
   "scoreMax": 80,
   "groups": [
@@ -1458,7 +1478,7 @@ SQL/XSS-инъекция в принимающий компонент — отд
 
 ## 9. Case studies, как их читать
 
-В выбранном снимке 77 case studies. В каждой записи проверяются:
+В выбранном снимке 85 case studies. В каждой записи проверяются:
 
 - `type`: `Incident` или `Exercise`; исследовательская демонстрация не приравнивается к производственному инциденту.
 - Источники, цель, дата и точность даты; анонимный пример не получает придуманного пострадавшего.
@@ -1488,14 +1508,14 @@ SQL/XSS-инъекция в принимающий компонент — отд
 
 ## 10. Соответствие с OWASP LLM Top 10 (2025)
 
-Это авторский crosswalk исторической редакции OWASP 2025 к ATLAS 2026.10, не официальный one-to-one mapping. Для новой модели угроз отдельно сверяйте OWASP 2026.
+Это авторский crosswalk исторической редакции OWASP 2025 к ATLAS 2026.11 (строка LLM04 перенесена с AML.T0018.000 на AML.T0147 01.12.2026), не официальный one-to-one mapping. Для новой модели угроз отдельно сверяйте OWASP 2026.
 
 | OWASP LLM 2025 | Название | Кандидаты ATLAS и условие |
 |---|---|---|
 | LLM01 | Prompt Injection | AML.T0051 (Direct, Indirect, Triggered), AML.T0068 |
 | LLM02 | Sensitive Information Disclosure | AML.T0085, AML.T0137; канал вывода AML.T0024 / AML.T0086 / AML.T0136 |
 | LLM03 | Supply Chain | AML.T0010, AML.T0115; публикация галлюцинирующих сущностей AML.T0060 |
-| LLM04 | Data and Model Poisoning | AML.T0020, AML.T0018.000, AML.T0070, AML.T0059 |
+| LLM04 | Data and Model Poisoning | AML.T0020, AML.T0147, AML.T0070, AML.T0059 |
 | LLM05 | Improper Output Handling | Проверить downstream; AML.T0067 только при манипуляции доверенными компонентами ответа |
 | LLM06 | Excessive Agency | AML.T0053, AML.T0086, AML.T0101 — в зависимости от эффекта |
 | LLM07 | System Prompt Leakage | AML.T0069.002 (обнаружение), AML.T0085.003 (сбор) |
@@ -1606,7 +1626,7 @@ SQL/XSS-инъекция в принимающий компонент — отд
 | ASI09 | Human-Agent Trust Exploitation | AML.T0067: манипуляция доверенными компонентами ответа и действиями пользователя |
 | ASI10 | Rogue Agents | Рассмотреть AML.T0103, AML.T0081, AML.T0145 по конкретному сценарию; категория не равна одному ID |
 
-Соответствие проверено 13.11.2026 по редакции OWASP 2026 и снимку ATLAS 2026.10. Оно не подтверждает coverage, наличие атаки или эффективность защиты.
+Соответствие проверено 13.11.2026 по редакции OWASP 2026 и снимку ATLAS 2026.10; ID повторно сверены с 2026.11 01.12.2026. Оно не подтверждает coverage, наличие атаки или эффективность защиты.
 
 Подробное обсуждение агентских угроз: [глава 10](10-llm-agent-protection.md).
 
@@ -1660,7 +1680,7 @@ ATLAS задаёт словарь поведения противника, а н
 | Контур | Вопрос review | Кандидаты ATLAS и свидетельство |
 |---|---|---|
 | Data | Какие источники могут менять training/corpus? | AML.T0020, AML.T0115, AML.T0059; provenance и негативная приёмка данных |
-| Model | Какая именно ревизия загружается и что проверено в её поведении? | AML.T0018, AML.T0010.003; подпись/происхождение отдельно от model validation |
+| Model | Какая именно ревизия загружается и что проверено в её поведении? | AML.T0018, AML.T0148, AML.T0010.003; подпись/происхождение отдельно от model validation |
 | Serving | Какие выходы доступны противнику и по какому каналу? | AML.T0135, AML.T0024; журнал доступа и воспроизводимый тест |
 | Agent | Может ли запрос использовать сервисные или делегированные права? | AML.T0053, AML.T0086; отказ executor до внешнего эффекта |
 | RAG | Может ли документ изменить поиск или решение? | AML.T0066, AML.T0070, AML.T0071; corpus version, ACL и тест целевого сценария |
@@ -1708,9 +1728,9 @@ source = Path(sys.argv[1]).read_bytes()
 if hashlib.sha256(source).hexdigest() != sys.argv[2]:
     raise SystemExit("ATLAS snapshot digest mismatch")
 data = yaml.safe_load(source)
-if data["collection"]["version"] != "2026.10":
+if data["collection"]["version"] != "2026.11":
     raise SystemExit("Unexpected ATLAS content version")
-if str(data["format-version"]) != "6.1.0":
+if str(data["format-version"]) != "6.2.0":
     raise SystemExit("Unexpected ATLAS format version")
 known = {
     key
@@ -1727,7 +1747,7 @@ print("Referenced IDs exist; names, relationships and applicability need review"
 
 Эта проверка подтверждает наличие записей, а не правильность их употребления. Приёмка дополнительно проверяет имя/объект/предусловие и место техники в цепочке. Для удаления старого ID из локальной карты нужно сохранить объяснение миграции и связь с прежним отчётом.
 
-Источник структуры данных и версионирования: [README закреплённого релиза](https://github.com/mitre-atlas/atlas-data/blob/v2026.10/README.md#versioning), проверено 13.11.2026.
+Источник структуры данных и версионирования: [README закреплённого релиза](https://github.com/mitre-atlas/atlas-data/blob/v2026.11/README.md#versioning), проверено 01.12.2026.
 
 ---
 
@@ -1794,8 +1814,9 @@ ATLAS ID может дополнять описание поведения в м
 ### Первоисточники
 
 - [atlas.mitre.org](https://atlas.mitre.org): официальный сайт.
-- [Релиз v2026.10](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.10): состав и изменения коллекции.
-- [ATLAS-2026.10.yaml](https://github.com/mitre-atlas/atlas-data/releases/download/v2026.10/ATLAS-2026.10.yaml): закреплённый source asset.
+- [Релиз v2026.11](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11): состав и изменения коллекции.
+- [ATLAS-2026.11.yaml](https://github.com/mitre-atlas/atlas-data/releases/download/v2026.11/ATLAS-2026.11.yaml): закреплённый source asset.
+- [Релиз v2026.10](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.10): предыдущий снимок, на котором основаны записи до 01.12.2026.
 - [github.com/mitre-atlas/atlas-data](https://github.com/mitre-atlas/atlas-data): YAML/JSON источник.
 - [github.com/mitre-atlas/atlas-navigator](https://github.com/mitre-atlas/atlas-navigator): форк ATT&CK Navigator.
 - [github.com/mitre/advmlthreatmatrix](https://github.com/mitre/advmlthreatmatrix): исторический репозиторий.
@@ -1851,14 +1872,14 @@ ATLAS ID может дополнять описание поведения в м
 
 ## Приложение A. Sample ATLAS Navigator layer (JSON)
 
-Структурный учебный пример на основе layer asset релиза 2026.10 (`domain: atlas-atlas`, layer 4.5, Navigator 5.3.2). Значения — условные состояния review, не измеренные проценты защиты: 0 — не рассмотрено,1 — контроль настроен,2 — есть результат испытания на условном стенде. Они не описывают milksec.com или другой production.
+Структурный учебный пример на основе layer asset релиза 2026.11 (`domain: atlas-atlas`, layer 4.5, Navigator 5.3.2). Значения — условные состояния review, не измеренные проценты защиты: 0 — не рассмотрено,1 — контроль настроен,2 — есть результат испытания на условном стенде. Они не описывают milksec.com или другой production.
 
 ```json
 {
   "name": "Учебный LLM Gateway: состояния проверки",
   "versions": {"layer": "4.5", "navigator": "5.3.2"},
   "domain": "atlas-atlas",
-  "metadata": [{"name": "atlas_data_version", "value": "2026.10"}],
+  "metadata": [{"name": "atlas_data_version", "value": "2026.11"}],
   "description": "Условные состояния; не probability, не полнота каталога и не защищённость продукта",
   "techniques": [
     {"techniqueID": "AML.T0051.001", "score": 1, "comment": "Пример: контроль настроен, эффект ещё не испытан"},
@@ -1871,7 +1892,7 @@ ATLAS ID может дополнять описание поведения в м
 }
 ```
 
-[Официальный layer asset](https://github.com/mitre-atlas/atlas-data/releases/download/v2026.10/navigator-atlas_layer_matrix.json) задаёт проверяемую структуру. Фактический импорт и отображение проверяются на выбранной версии Navigator; JSON parsing сам по себе этого не доказывает.
+[Официальный layer asset](https://github.com/mitre-atlas/atlas-data/releases/download/v2026.11/navigator-atlas_layer_matrix.json) задаёт проверяемую структуру. Фактический импорт и отображение проверяются на выбранной версии Navigator; JSON parsing сам по себе этого не доказывает.
 
 ---
 
@@ -1886,7 +1907,7 @@ ATLAS ID может дополнять описание поведения в м
 | LLM Gateway | Indirect injection | AML.TA0005 Execution | AML.T0051.001 Indirect | AML.M0020 / AML.M0030 | AppSec | Пример: не проверено |
 | RAG KB | Poisoning | AML.TA0006 Persistence | AML.T0070 RAG Poisoning | AML.M0025 / AML.M0033 | Data Eng | Пример: не проверено |
 | MCP executor | Tool misuse | AML.TA0005 Execution | AML.T0053 AI Agent Tool Invocation | AML.M0028 / AML.M0029 | Platform | Пример: не проверено |
-| Training pipeline | Model poisoning | AML.TA0006 Persistence | AML.T0018.000 Poison AI Model | AML.M0007 / AML.M0014 | MLOps | Пример: не проверено |
+| Training pipeline | Model poisoning | AML.TA0006 Persistence | AML.T0147.001 Training Process Tampering | AML.M0007 / AML.M0014 | MLOps | Пример: не проверено |
 | Inference API | Сбор выходов модели | AML.TA0009 Collection | AML.T0135 Outputs from AI Models | AML.M0004 / AML.M0019 | SRE | Пример: не проверено |
 | Agent memory | Context poisoning | AML.TA0006 Persistence | AML.T0080.000 Memory | AML.M0031 / AML.M0033 | Platform | Пример: не проверено |
 
@@ -1906,7 +1927,7 @@ ATLAS ID может дополнять описание поведения в м
 
 | Горизонт | Действия |
 |----------|----------|
-| День 1 | Изучение закреплённого ATLAS 2026.10 и его границ. Mapping вашего tech stack на technique IDs. |
+| День 1 | Изучение закреплённого ATLAS 2026.11 и его границ. Mapping вашего tech stack на technique IDs. |
 | Неделя 1 | Подписка на ATLAS updates (feed). Мониторинг новых case studies. |
 | Месяц 1 | Monthly briefing для SOC: top-5 новых techniques, coverage вашей организации. |
 

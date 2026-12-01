@@ -456,7 +456,7 @@ Data poisoning (отравление данных) - целенаправлен�
       ],
       "links": [
         { "label": "Глава 04. Model Operations", "href": "/ch/04-stage2-model-operations" },
-        { "label": "Глава 23. MITRE ATLAS — AML.T0018", "href": "/ch/23-mitre-atlas-ru" }
+        { "label": "Глава 23. MITRE ATLAS — AML.T0147 Poison AI Model", "href": "/ch/23-mitre-atlas-ru" }
       ]
     },
     "leaf-label-flip": {

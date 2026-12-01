@@ -8,11 +8,11 @@
 
 ## Обозначения
 
-- Идентификаторы тактик/техник сверены с набором данных ATLAS (`mitre-atlas/atlas-data`); проверено 13.11.2026 по официальному [release v2026.10 от 28.10.2026](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.10): версия content `2026.10`, schema/data-format `6.1.0`. Это разные оси версии. Тактики имеют формат `AML.TAxxxx`, техники — `AML.Txxxx`, суб-техники — `AML.Txxxx.NNN`. ID тактик в ATLAS неупорядочены относительно колонок матрицы.
+- Идентификаторы тактик/техник сверены с набором данных ATLAS (`mitre-atlas/atlas-data`); проверено 01.12.2026 по официальному [release v2026.11 от 27.11.2026](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11): версия content `2026.11`, schema/data-format `6.2.0` (до этого — v2026.10 / 6.1.0, проверка 13.11.2026). Это разные оси версии. Тактики имеют формат `AML.TAxxxx`, техники — `AML.Txxxx`, суб-техники — `AML.Txxxx.NNN`. ID тактик в ATLAS неупорядочены относительно колонок матрицы.
 - В колонке "Detect" ссылка на правила детекции (sigma-правила, anomaly detection).
 - В колонке "Mitigate" ссылка на профилактические меры.
 
-**Граница покрытия:** в snapshot 16 tactics, 129 parent techniques, 92 subtechniques, 44 mitigations и 77 case studies. Это числа записей, не coverage / incident rate; case studies включают Incident и Exercise. Ниже выбранная подматрица. `Detect` / `Mitigate` — предложенные нами практики, не дословные MITRE mitigation statements и не доказательство предотвращения атаки.
+**Граница покрытия:** в snapshot 16 tactics, 137 parent techniques, 98 subtechniques, 44 mitigations и 85 case studies. Это числа записей, не coverage / incident rate; case studies включают Incident и Exercise. Ниже выбранная подматрица. `Detect` / `Mitigate` — предложенные нами практики, не дословные MITRE mitigation statements и не доказательство предотвращения атаки.
 
 <a id="taktika-reconnaissance-amlta0002"></a>
 
@@ -66,7 +66,9 @@
 | Техника | ID | Главы | Detect | Mitigate |
 |---------|-----|-------|--------|----------|
 | Training Data Poisoning | AML.T0020 | [03](../03-stage1-data-operations.md), [04](../04-stage2-model-operations.md) | Statistical anomaly detection на train-set | Data lineage, signed datasets, filtering |
-| Manipulate AI Model | AML.T0018 | [04](../04-stage2-model-operations.md) | Behavioral anomaly detection, trigger scanning | Model signing, SLSA, independent validation |
+| Manipulate AI Model Artifact | AML.T0018 | [04](../04-stage2-model-operations.md) | Сравнение digest / подписи загружаемого артефакта с реестром, diff tokenizer / chat template | Model signing, SLSA, admission по digest |
+| Poison AI Model | AML.T0147 | [04](../04-stage2-model-operations.md), [17](../17-privacy-enhancing-tech.md), [19](../19-training-infrastructure.md) | Behavioral anomaly detection, trigger scanning, контроль конфигурации обучения | Data / training provenance, independent validation, допуск FL-раундов |
+| Embed Malicious Code in AI Artifacts | AML.T0148 | [04](../04-stage2-model-operations.md), [05](../05-stage3-model-deployment.md), [IR-06](../playbooks/IR-06-ai-supply-chain-compromise.md) | Сканирование артефактов, EDR на процессах загрузки | Safetensors для весов, загрузка недоверенных форматов в sandbox без секретов |
 | RAG Poisoning | AML.T0070 | [16](../16-ml-attacks-rag-multimodal.md), [24](../24-vector-db-security.md) | Corpus change history, source trust и retrieval canaries | Quarantine/promotion, ACL freshness, rollback corpus revision |
 | AI Agent Context Poisoning | AML.T0080 | [32](../32-ai-agents-operating-overlay.md) | Context provenance и action trace с injected memory/retrieval | Untrusted context не меняет полномочия executor |
 | Modify AI Agent Configuration | AML.T0081 | [33](../33-ai-agents-security-overlay.md) | Diff agent config / tool registry и проверка активной revision | Independent publish authority, signed revision, revoke |
@@ -151,6 +153,7 @@
 | T0024.000 / .001 | T0137.000 / .002, Collection | Membership inference / inversion — сбор сведений; exfiltration может быть отдельным следующим шагом |
 | T0024.002 «Extract Model» | T0144 только для recovery internals | Для functional replica см. T0005.001, для collection outputs — T0135; не один универсальный extraction ID |
 | T0057 «Data Leakage» | T0085.002 для conversation/memory | Training memorization вынесена в отдельную строку T0137.003 |
+| T0018 «Manipulate AI Model» (до 2026.11) | T0018 Manipulate AI Model Artifact; T0147 Poison AI Model; T0148 Embed Malicious Code | С 2026.11 ID T0018.000 означает Modify AI Model Weights, а не отравление: старые разметки T0018.000 пересматриваются вручную, см. [главу 23](../23-mitre-atlas-ru.md) |
 
 **Как читать mitigation:** подпись подтверждает integrity / signer в выбранной trust model, не отсутствие poisoning; sandbox ограничивает ресурсы, но не отзывает законный сетевой доступ; DLP / normalizer могут пропускать indirect injection. MITRE ID описывает поведение противника, а не обязательный продукт или успешность защиты.
 

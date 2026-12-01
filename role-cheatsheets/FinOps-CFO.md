@@ -9,7 +9,7 @@
 ## Для совета директоров
 
 - Краткая экономика MLSec: [executive/one-pager.md](../executive/one-pager.md).
-- ROI калькулятор (xlsx с 8 листами, чувствительность, 3 сценария): [executive/roi-calculator.xlsx](../executive/roi-calculator.md). Срок окупаемости считать по своим вводным и сценариям; это не отраслевой benchmark.
+- ROI калькулятор (xlsx с 8 листами, чувствительность, 3 сценария; собран 02.12.2026 по roi-calculator.md): [executive/roi-calculator-2026-12.xlsx](../executive/roi-calculator-2026-12.xlsx). Срок окупаемости считать по своим вводным и сценариям; это не отраслевой benchmark.
 - Слайды для совета: [executive/board-deck.md](../executive/board-deck.md) слайды 13-14 про бюджет и ROI.
 
 <a id="top-12-prioritetov"></a>
@@ -36,7 +36,7 @@
 
 10. **Cloud vs on-prem: total cost model**. Сравнить TCO по нагрузке, concurrency, GPU utilisation, персоналу, резервированию и качеству; универсального token-порога окупаемости нет. Руководство по миграции: [guides/cloud-to-onprem-migration.md](../guides/cloud-to-onprem-migration.md).
 
-11. **Avoided losses как часть бюджета MLSec**. Использовать обоснованные частоту и ущерб с юридически проверенной применимостью штрафов; не считать каждый DLP hit предотвращённым штрафом и не складывать пересекающиеся потери. См. [continuous/incident-log.md](../continuous/incident-log.md), [executive/roi-calculator.xlsx](../executive/roi-calculator.md) лист Avoided Losses.
+11. **Avoided losses как часть бюджета MLSec**. Использовать обоснованные частоту и ущерб с юридически проверенной применимостью штрафов; не считать каждый DLP hit предотвращённым штрафом и не складывать пересекающиеся потери. См. [continuous/incident-log.md](../continuous/incident-log.md), [executive/roi-calculator-2026-12.xlsx](../executive/roi-calculator-2026-12.xlsx) лист Avoided Losses.
 
 12. **Регулярный AI Cost Review**. Ежемесячный отчёт: cost per model, per team, per feature, динамика, прогноз. Сравнение с бюджетом. Рекомендации по оптимизации. Для правления: квартально с использованием [executive/summary.md](../executive/summary.md) структуры. См. [22. FinOps](../22-finops-ai.md).
 

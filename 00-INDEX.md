@@ -26,11 +26,11 @@
 - [Опросник зрелости MLSec](MATURITY-ASSESSMENT.md) по 10 доменам с evidence, неизвестными и обоснованной неприменимостью.
 - [Одностраничники по ролям](role-cheatsheets/README.md): CISO, ML-engineer, DevOps, Compliance, Developer, FinOps.
 - [Шаблоны](templates/README.md): Threat Model, PIA, AI Use Policy, AI-BOM (пример CycloneDX 1.5), tabletop, ФСТЭК-чеклист и уведомления регуляторам.
-- [Матрицы](compliance-matrices/README.md): OWASP, ATLAS v2026.10, NIST, ISO, EU AI Act и российские требования с отдельной оценкой применимости и свидетельств.
+- [Матрицы](compliance-matrices/README.md): OWASP, ATLAS v2026.11, NIST, ISO, EU AI Act и российские требования с отдельной оценкой применимости и свидетельств.
 - [Примеры агентов](examples/agents/README.md): policy, approval/delegation, память, карантин, схемы событий и локальные fixtures.
 - Архитектурные диаграммы Mermaid: lifecycle, gateway, DLP, kill-switch, IR.
 
-Обновлены Markdown и текстовые примеры. Исторические PPTX/XLSX не пересобраны и не опубликованы как новая редакция; их наличие в исходниках не подтверждает актуальность формул или слайдов.
+Обновлены Markdown и текстовые примеры. Бинарные экспорты по текущей редакции (02.12.2026): [executive/board-deck-2026-12.pptx](executive/board-deck-2026-12.pptx), [executive/roi-calculator-2026-12.xlsx](executive/roi-calculator-2026-12.xlsx), [MATURITY-ASSESSMENT-2026-12.xlsx](MATURITY-ASSESSMENT-2026-12.xlsx). Файлы без суффикса даты — исторические (апрель 2026) и новой редакции не соответствуют.
 
 ---
 
@@ -62,7 +62,7 @@
 | 20 | [Безопасность код-ассистентов](20-code-assistants-security.md) | Copilot, Cursor, Claude Code, Codex, gateway, DLP, background runs, доверие к rules/hooks и разделение CI-полномочий |
 | 21 | [Люди и процесс: AI Literacy, Decommissioning, Bug Bounty](21-people-process.md) | Программа обучения по ролям, снятие моделей с эксплуатации, bug bounty для AI |
 | 22 | [FinOps для ИИ и LLM](22-finops-ai.md) | Unit economics, общий бюджет агентного запуска, резервирование, cache/routing, стоимость принятой задачи и denial of wallet |
-| 23 | [MITRE ATLAS на русском](23-mitre-atlas-ru.md) | ATLAS v2026.10: точные ID, тактики, митигации, типы case studies и миграция закреплённого снимка |
+| 23 | [MITRE ATLAS на русском](23-mitre-atlas-ru.md) | ATLAS v2026.11: точные ID, тактики, митигации, типы case studies и миграция закреплённого снимка |
 | 24 | [Безопасность векторных БД](24-vector-db-security.md) | Inversion, poisoning, cross-tenant, RLS, актуальность ACL, cache и проверка полноты ANN retrieval |
 | 25 | [PromptOps](25-prompt-ops.md) | Промпты как код: registry, версионирование, review, CI/CD, изоляция Vault, canary detector и границы защиты от exfiltration |
 | 26 | [Мультимодальность и CV](26-multimodal-cv-security.md) | Prompt injection через изображение, adversarial patches, OCR-атаки, deepfake, face-ID |
@@ -92,7 +92,7 @@
 |---|---|
 | [executive/](executive/) | One-pager, summary, сценарий board deck, 90-day CISO план и ROI-модель; бинарные экспорты не обновлены |
 | [industries/](industries/) | Отраслевые плейбуки: банки, гос, промышленность, retail, healthcare, telecom |
-| [playbooks/](playbooks/) | 5 IR-runbook: data poisoning, extraction, injection, agent breach, shadow AI |
+| [playbooks/](playbooks/) | 6 IR-runbook: data poisoning, extraction, injection, agent breach, shadow AI, supply chain |
 | [opa/](opa/) | Rego-политики: deployment, runtime access, LLM gateway |
 | [siem/](siem/) | Sigma и SPL; KUMA XML — отключённые иллюстративные заготовки для адаптации |
 | [ci/](ci/) | CI workflow-ы: GitHub Actions и GitLab CI для MLSec pipeline и red team |
@@ -192,7 +192,7 @@
 | OWASP LLM Top 10 (2025) | 09, 10, 11, 13, 16, 20 |
 | OWASP GenAI LLM Top 10 (2026; отдельная редакция) | README, матрица OWASP; без автоматического переноса кодов 2025 |
 | OWASP Agentic AI Top 10 | 10, 13, 15 |
-| MITRE ATLAS v2026.10 | 09, 13, 15, 16, 21, 23; матрица ATLAS |
+| MITRE ATLAS v2026.11 | 09, 13, 15, 16, 21, 23; матрица ATLAS |
 | STRIDE, STRIDE-AI | 09, 11, 16 |
 | NIST AI RMF 1.0 | 01, 02, 13, 14, 21 |
 | NIST AI 600-1, GenAI Profile (дополнение к RMF 1.0) | 31, тематическая актуализация источников |

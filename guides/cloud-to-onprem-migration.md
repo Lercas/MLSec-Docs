@@ -289,4 +289,4 @@ Rollback допускается только в разрешённый конт�
 - [19-training-infrastructure.md](../19-training-infrastructure.md) training GPU-кластеры.
 - [22-finops-ai.md](../22-finops-ai.md) FinOps для сравнения cloud vs on-prem.
 - [13-implementation-ru-playbook.md](../13-implementation-ru-playbook.md) РФ specifics.
-- [executive/roi-calculator.xlsx](../executive/roi-calculator.md) ROI-модель (можно расширить на migration).
+- [executive/roi-calculator-2026-12.xlsx](../executive/roi-calculator-2026-12.xlsx) ROI-модель (можно расширить на migration).

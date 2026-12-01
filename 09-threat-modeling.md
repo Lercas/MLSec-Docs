@@ -876,7 +876,7 @@ tm.process()
 
 | Угроза | Описание | ATLAS / OWASP | Контрмеры |
 |---|---|---|---|
-| Backdoor в модели | Скрытое поведение из отравленных обучающих данных либо изменённого артефакта | AML.T0020 Training Data Poisoning — воздействие на train / fine-tuning; AML.T0018 Manipulate AI Model — изменение артефакта / ML10 | Проверить путь изменения, data / artifact revisions и срабатывание триггера; provenance, независимая валидация и аудит обученных моделей |
+| Backdoor в модели | Скрытое поведение из отравленных обучающих данных либо изменённого артефакта | AML.T0020 Training Data Poisoning — воздействие на train / fine-tuning; AML.T0147 Poison AI Model — отравление через обучение / обновления; AML.T0018 Manipulate AI Model Artifact — изменение артефакта / ML10 | Проверить путь изменения, data / artifact revisions и срабатывание триггера; provenance, независимая валидация и аудит обученных моделей |
 | Transfer Learning Attack | Атака через предобученные модели | ML07 | Проверка источника pretrained models, fine-tuning с валидацией |
 | Supply Chain (библиотеки) | Уязвимости в ML-фреймворках | ML06 / LLM03 | SCA-сканирование, pinning версий, SBOM |
 | Утечка гиперпараметров | Раскрытие конфигурации обучения | STRIDE: Info Disclosure | Контроль доступа к experiment tracking, шифрование |
@@ -1519,7 +1519,7 @@ STRIDE-AI и MITRE ATLAS дают каркас, но не всегда соде�
     {"label": "Шаг 1. Data Flow Diagram", "text": "User → Chat UI → Gateway → Retrieval (Vector DB) → LLM → Response. Trust boundary: между User и Gateway; между Retrieval и внешним LLM-provider."},
     {"label": "Шаг 2. STRIDE-AI per element", "text": "Vector DB → T(ampering): индекс poisoning; I(nformation Disclosure): RAG retrieval возвращает чужой namespace. LLM → E(levation of Privilege): prompt injection из retrieved-контента."},
     {"label": "Шаг 3. OWASP LLM Top 10 mapping", "text": "Для закреплённой редакции 2025: LLM01 Prompt Injection через документы; LLM02 Sensitive Information Disclosure при выдаче чужих данных; LLM04 Data and Model Poisoning при отравлении данных; LLM06 Excessive Agency при избыточных полномочиях. Номер без года неоднозначен; редакции 2023/2025/2026 не смешиваются."},
-    {"label": "Шаг 4. MITRE ATLAS mapping", "text": "В снимке v2026.10: AML.T0051 — prompt injection; AML.T0070 — poisoning базы знаний RAG. AML.T0020 относится к отравлению обучающих данных, а не к обычной индексации embeddings. Доступ к inference API (AML.T0040) и внешние последствия (AML.T0048) — отдельные части цепочки, требующие собственных свидетельств."},
+    {"label": "Шаг 4. MITRE ATLAS mapping", "text": "В снимке v2026.11: AML.T0051 — prompt injection; AML.T0070 — poisoning базы знаний RAG. AML.T0020 относится к отравлению обучающих данных, а не к обычной индексации embeddings. Доступ к inference API (AML.T0040) и внешние последствия (AML.T0048) — отдельные части цепочки, требующие собственных свидетельств."},
     {"label": "Шаг 5. Контрмеры per угроза", "text": "(1) Проверка происхождения и карантин ingest. (2) Текущий tenant/object ACL перед выдачей чанков и кэша. (3) Недоверенный retrieval не меняет policy. (4) Проверка подписи и полномочий подписанта, без вывода об истинности документа. (5) Admission для tool args/destination и ограничение бюджета. (6) Approval для выбранных эффектов. (7) Негативные cross-tenant/injection/revocation cases и независимый readback. Владельцы и evidence → SDR раздел 4."}
   ]
 }

@@ -1206,7 +1206,7 @@ deny contains "The required explanation delivery was not verified" if {
 - [Глава 15](15-ai-incident-response.md): forensics pipeline.
 - [Глава 17](17-privacy-enhancing-tech.md): PET + interpretability tradeoffs (DP уменьшает interpretability).
 - [Глава 18](18-ru-compliance-deep.md): 152-ФЗ, ЦБ РФ требования, ФСТЭК.
-- [Глава 23](23-mitre-atlas-ru.md): ATLAS AML.T0018 (Manipulate AI Model), AML.T0020 (Training Data Poisoning).
+- [Глава 23](23-mitre-atlas-ru.md): ATLAS AML.T0147 (Poison AI Model), AML.T0018 (Manipulate AI Model Artifact), AML.T0020 (Training Data Poisoning).
 - [opa/model-deployment.rego](opa/model-deployment.rego): политика с interpretability полями.
 - [ci/github-actions/mlsec-pipeline.yml](ci/github-actions/mlsec-pipeline.yml): integration в CI.
 - [playbooks/IR-05-shadow-ai-leak.md](playbooks/IR-05-shadow-ai-leak.md): forensics при утечке ПДн.

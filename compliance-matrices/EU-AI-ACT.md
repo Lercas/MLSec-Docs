@@ -110,6 +110,8 @@ Legal и data owner документируют строгую необходим
 | Deepfake disclosure, Art. 50(4) | [29](../29-watermarking-attribution.md) | Проверить применимый human-facing disclosure; metadata сама по себе не заменяет уведомление |
 | Emotion / biometric categorisation disclosure, Art. 50(3) | [14](../14-model-risk-governance.md) | Уведомление exposed persons, отдельная проверка законности / запретов / data protection; disclosure не равно consent |
 
+**Добровольный инструмент для Art. 50(2), (4), (5)** (проверено 01.12.2026): [Code of Practice on Transparency of AI-generated Content](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content) — финальный текст опубликован Комиссией 10.06.2026 ([IP/26/1328](https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1328/IP_26_1328_EN.pdf)). Раздел 1 — providers: machine-readable marking и обнаружение; раздел 2 — deployers: маркировка deepfake и AI-текста по вопросам общественного интереса без редакционного контроля; к нему относятся общеевропейские иконки. Комиссия и AI Board подтвердили его адекватность, Code дополнен руководящими указаниями (guidelines) о сфере Art. 50. Подписант может опираться на меры Code для демонстрации соответствия; не подписавший доказывает адекватность своих мер перед конкретным органом надзора. Подпись — решение Legal и Product, а не следствие внедрения C2PA или watermark; обязанность Art. 50 остаётся законной, а не добровольной.
+
 <a id="governance-chapter-vii"></a>
 
 ## Governance (Chapter VII)
@@ -143,7 +145,7 @@ Legal и data owner документируют строгую необходим
 | 2025-02-02 | Первоначальные запреты Art. 5 и AI Literacy; новый запрет Omnibus имеет отдельную дату |
 | 2025-08-02 | Chapter V: обязанности GPAI providers, а не любого пользователя модели; governance и другие перечисленные в Art. 113(b) положения |
 | 2026-08-02 | Общая дата применения, включая Art. 50 и enforcement по GPAI; исключения проверяются по конкретной статье |
-| 2026-12-02 | Providers соответствующих синтетических AI-систем, размещённых до 02.08.2026: исполнение Art. 50(2) по новой Art. 111(4), не перенос всей Art. 50 |
+| 2026-12-02 | Providers соответствующих синтетических AI-систем, размещённых до 02.08.2026: исполнение Art. 50(2) по новой Art. 111(4), не перенос всей Art. 50. На 01.12.2026 срок наступает на следующий день: решение о способе marking по таким системам должно быть уже зафиксировано |
 | 2026-12-02 | Новые Art. 5(1)(ba)/(bb), 1a/1b: non-consensual intimate / sexually explicit material и CSAM с установленными условиями и исключениями |
 | 2027-12-02 | Chapter III Sections 1–3, кроме Art. 6(5), для high-risk по Art. 6(2), Annex III |
 | 2027-08-02 | Переходный срок для GPAI-моделей, размещённых до 02.08.2025 |
