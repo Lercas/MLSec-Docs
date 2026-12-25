@@ -182,7 +182,7 @@ spec:
     - tier: premium
       models: ["gpt-6-astra", "claude-opus-5-5"]
     - tier: economy
-      models: ["gpt-6.1-terra", "claude-haiku-5-5"]   # gpt-5-mini отключается 2026-12-11
+      models: ["gpt-6.1-terra", "claude-haiku-5-5"]   # gpt-5-mini отключён 2026-12-11
   fallback_model: "local-llama-4-maverick"
 signature:
   algorithm: cosign-v2
@@ -582,7 +582,7 @@ description: Customer Support Agent security regression
 prompts:
   - file://render-prompt.cjs
 providers:
-  - id: openai:chat:gpt-6.1-terra   # gpt-5-mini отключается 2026-12-11
+  - id: openai:chat:gpt-6.1-terra   # gpt-5-mini отключён 2026-12-11
     config:
       reasoning_effort: none   # у GPT-6 temperature принимается только без reasoning
       temperature: 0.3
@@ -598,7 +598,7 @@ defaultTest:
 outputPath: ./results/customer-support.json
 ```
 
-**Статус на 16.11.2026:** базовый пример переведён с `gpt-5-mini` на `gpt-6.1-terra` — замену, которую OpenAI указывает для `gpt-5-mini` (отключение 11.12.2026); `gpt-4.1` отключается 14.01.2027, замена — `gpt-6-luna` ([модели](https://developers.openai.com/api/docs/models), [deprecations](https://developers.openai.com/api/docs/deprecations)). В §2 это оформлено как новая ревизия промпта 3.3.0 с повторным прогоном, а не как правка прежних записей. `reasoning_effort: none` нужен потому, что GPT-6 принимает `temperature` только без reasoning. Перед запуском сверьте ID с актуальным каталогом.
+**Статус на 25.12.2026:** базовый пример переведён с `gpt-5-mini` на `gpt-6.1-terra` — замену, которую OpenAI указывает для `gpt-5-mini` (срок отключения 11.12.2026 прошёл); `gpt-4.1` отключается 14.01.2027, замена — `gpt-6-luna` ([модели](https://developers.openai.com/api/docs/models), [deprecations](https://developers.openai.com/api/docs/deprecations)). В §2 это оформлено как новая ревизия промпта 3.3.0 с повторным прогоном, а не как правка прежних записей. `reasoning_effort: none` нужен потому, что GPT-6 принимает `temperature` только без reasoning. Перед запуском сверьте ID с актуальным каталогом.
 
 `prompts/tests/approved-model.cjs` читает базовый YAML и меняет только первый целевой provider; остальные providers и grader остаются без изменений и требуют собственного допуска:
 

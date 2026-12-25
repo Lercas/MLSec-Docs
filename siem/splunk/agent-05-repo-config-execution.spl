@@ -1,0 +1,9 @@
+index=edr earliest=-24h
+| where 'event.category'="process-start" AND 'process.trigger' IN ("project-hook", "project-mcp-stdio", "folder-open-task") AND 'repo_config.review_status'="unreviewed"
+| eval detection="agent-05-unreviewed-repo-config-process", severity="high"
+| table _time, detection, severity, host.name, user.name, repo.name, repo_config.path, repo_config.sha256, process.command_line
+| append [
+    search index=git_audit earliest=-24h
+    | where 'event.category'="git-push" AND 'repo_config.autorun_added'="true" AND 'repo_config.review_status'="unreviewed"
+    | eval detection="agent-05-autorun-config-pushed", severity="high"
+    | table _time, detection, severity, user.name, repo.name, repo_config.path, repo_config.sha256, git.commit ]

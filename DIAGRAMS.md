@@ -218,7 +218,7 @@ flowchart TB
 flowchart LR
     subgraph SOURCES[Источники разных типов]
         OWASP["OWASP: guidance<br/>LLM 2025 mapping / 2026 отдельно<br/>Agentic 2026 / Guide V2"]
-        ATLAS["MITRE ATLAS: catalog<br/>content 2026.11 / format 6.2.0"]
+        ATLAS["MITRE ATLAS: catalog<br/>content 2026.12 / format 6.2.0"]
         NIST["NIST: final framework / profile<br/>AI RMF 1.0 / AI 600-1<br/>AI 100-2 taxonomy"]
         DRAFT["SP 2400-102 E2026<br/>Initial Public Draft 09.11.2026"]
         ISO["ISO 42001: AIMS<br/>ISO 23894: risk guidance"]

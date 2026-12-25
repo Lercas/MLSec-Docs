@@ -171,7 +171,7 @@
 
 ## Контакты и источники
 
-- [MITRE ATLAS v2026.11](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11): каталог attack behaviors, не процент покрытия.
+- [MITRE ATLAS v2026.12](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12): каталог attack behaviors, не процент покрытия.
 - [OWASP LLM 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/): старую матрицу 2025 не переименовывать в 2026 без mapping.
 - [NIST AI RMF 1.0](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf): добровольный framework; SP 2400-102 E2026 — отдельный Initial Public Draft, не замена final RMF.
 - [Матрицы](../compliance-matrices/) и [правовая карта РФ](../18-ru-compliance-deep.md); источники проверены 13.11.2026 в указанном scope.

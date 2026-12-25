@@ -6,7 +6,7 @@
 >
 > SLA containment: 1 час. SLA полного закрытия: 15 рабочих дней.
 >
-> Тематическая сверка: **01.12.2026**. Поводы: вредоносные релизы официального `agent-framework` на PyPI 17.11.2026 ([GHSA-764m-3ppc-5m73](https://github.com/advisories/GHSA-764m-3ppc-5m73)), серия RCE в загрузчиках PyTorch PT2 / AOTI / DCP и llama.cpp GGUF, автозапуск MCP из конфигурации репозитория в код-ассистентах — см. [CVE Watch](../continuous/cve-watch.md) и [Incident Log](../continuous/incident-log.md).
+> Тематическая сверка: **25.12.2026**. Поводы: `pymilvus` 3.0.6 и `adalflow` 1.1.5–1.1.13 с кодом при импорте (22 и 24.12.2026), AI Hulud — hooks код-ассистентов в чужих репозиториях (07.12.2026), вредоносные agent skills; ранее — вредоносные релизы официального `agent-framework` на PyPI 17.11.2026 ([GHSA-764m-3ppc-5m73](https://github.com/advisories/GHSA-764m-3ppc-5m73)), серия RCE в загрузчиках PyTorch PT2 / AOTI / DCP и llama.cpp GGUF, автозапуск MCP из конфигурации репозитория в код-ассистентах — см. [CVE Watch](../continuous/cve-watch.md) и [Incident Log](../continuous/incident-log.md).
 
 <a id="1-opredelenie-i-priznaki"></a>
 
@@ -17,8 +17,10 @@ AI Supply Chain Compromise: в окружение попал сторонний 
 Типовые векторы:
 - **Пакет**: вредоносный релиз легитимного пакета после захвата права публикации (agent-framework, ранее ultralytics), typosquatting / slopsquatting имени, предложенного LLM.
 - **Startup hooks**: `.pth`-файлы в site-packages, `sitecustomize`, npm `postinstall` — код исполняется при установке или любом старте интерпретатора, без импорта пакета.
+- **Код при импорте**: изменённый `__init__.py` — не срабатывает при установке и не виден проверке `.pth`; исполняется при первом `import`, в том числе в тесте, автодополнении IDE или при ручной проверке версии (`pymilvus` 3.0.6, `adalflow` 1.1.5–1.1.13).
+- **Agent skill**: `SKILL.md` велит агенту выполнить скрипт; установка из публичного каталога по имени или рейтингу (LeaderboardCoup, декабрь 2026).
 - **Модель как код**: pickle / PT2 / AOTI-пакеты, GGUF с некорректными метаданными, `trust_remote_code`, конфигурация модели, ссылающаяся на другие локальные checkpoint (CVE-2026-130684).
-- **Конфигурация агента**: MCP-серверы, hooks, rules и bootstrap-скрипты из репозитория, исполняемые код-ассистентом без решения о доверии (CVE-2026-128115, CVE-2026-137931).
+- **Конфигурация агента**: MCP-серверы, hooks, rules и bootstrap-скрипты из репозитория, исполняемые код-ассистентом без решения о доверии (CVE-2026-128115, CVE-2026-137931); hooks, добавленные push-ем с украденным токеном коллеги (AI Hulud).
 - **Образ / action**: подменённый container image, перезаписанный тег GitHub Action (Trivy, март 2026, CVE-2026-33634).
 
 <a id="11-triggery-obnarujenia-ioc"></a>
@@ -31,7 +33,10 @@ AI Supply Chain Compromise: в окружение попал сторонний 
 - EDR / runtime: дочерний процесс Python с `setsid` / detach при установке; чтение `~/.azure`, `~/.aws`, `~/.config/gh`, переменных `ACTIONS_*`, `AZURE_*`; исходящие соединения из build-контейнера к webhook / paste-сервисам.
 - Model loader: исключение или падение при разборе артефакта, загрузка модели из неожиданного пути, `trust_remote_code=True` в production-конфигурации.
 - Код-ассистент: запуск процесса из MCP / hooks сразу после открытия репозитория.
-- SIEM: `ml-05-python-startup-hook` — основное правило этого runbook (новый startup hook, malicious advisory, чтение credentials при установке); смежные `ml-01-pipeline-tampering`, `ml-04-artifact-exfiltration`, `shadow-03-api-key-in-repo` ([siem/](../siem/README.md)).
+- Репозиторий: коммит, добавляющий `.claude/settings.json`, `.gemini/settings.json`, `.cursor/rules/*.mdc`, `.vscode/tasks.json` или крупный `.github/setup.js` без связанной задачи.
+- Registry: версия без тега в исходном репозитории; несколько релизов подряд за часы; тег, созданный сервисной учётной записью.
+- Чтение токенов AI-агентов посторонним процессом: `~/.claude`, `~/.claude.json`, `~/.codex`, `~/.gemini/oauth_creds.json`.
+- SIEM: `ml-05-python-startup-hook` — основное правило этого runbook (новый startup hook, malicious advisory, чтение credentials при установке); `agent-05-repo-config-execution` — непроверенная конфигурация репозитория; смежные `ml-01-pipeline-tampering`, `ml-04-artifact-exfiltration`, `shadow-03-api-key-in-repo` ([siem/](../siem/README.md)).
 
 <a id="12-istocniki-dannyh"></a>
 
@@ -56,7 +61,9 @@ AI Supply Chain Compromise: в окружение попал сторонний 
 - [ ] Проверка при сборке образа: новые `.pth`, `sitecustomize`, entry points, install-скрипты по сравнению с предыдущей версией — блокирующий шаг ([ci/](../ci/README.md)).
 - [ ] Модели: только из реестра с подписью и manifest; safetensors для весов; сторонние PT2 / AOTI / GGUF / pickle — загрузка в изолированном sandbox без секретов и egress ([глава 04](../04-stage2-model-operations.md), [глава 05](../05-stage3-model-deployment.md)).
 - [ ] CI без долгоживущих секретов: OIDC / workload identity с коротким TTL и узким audience ([глава 08](../08-access-secrets-management.md)); установка зависимостей — в job без доступа к секретам публикации.
-- [ ] Код-ассистенты: проектные MCP / hooks / bootstrap не исполняются без trust-решения ([глава 20](../20-code-assistants-security.md)).
+- [ ] Код-ассистенты: проектные MCP / hooks / bootstrap не исполняются без trust-решения; неинтерактивные запуски в CI не читают настройки чужого репозитория ([глава 20, §8.4](../20-code-assistants-security.md)).
+- [ ] Agent skills — только из внутреннего каталога с digest ([глава 20, §8.5](../20-code-assistants-security.md)).
+- [ ] Собственная публикация: Trusted Publishing **и** environment с protection rules; релиз подтверждает второй человек; сервисная учётная запись не создаёт release-теги. Без этого захват бота даёт полноценный подписанный релиз (`pymilvus`, 22.12.2026).
 - [ ] Реестр «компонент → где установлен → какие секреты доступны» для быстрого определения радиуса.
 - [ ] Подписка на GHSA / OSV по пакетам из SBOM, включая malicious package advisories без CVE.
 
@@ -79,7 +86,7 @@ AI Supply Chain Compromise: в окружение попал сторонний 
 ### 3.2. Анализ (L2 MLSec Analyst + DevSecOps, 15-60 минут)
 
 1. **Окно экспозиции**: от первой установки вредоносной версии до её блокировки в зеркале; все хосты, образы, job и рабочие станции в этом окне.
-2. **Механизм исполнения**: при установке, при старте интерпретатора (`.pth`), при импорте, при загрузке модели. От этого зависит, достаточно ли «не импортировали» — для `.pth` недостаточно.
+2. **Механизм исполнения**: при установке, при старте интерпретатора (`.pth`), при импорте, при загрузке модели, при старте сессии ассистента. От этого зависит, достаточно ли «не импортировали» — для `.pth` недостаточно. **Не импортируйте пакет, чтобы узнать версию**: используйте lock-файл, SBOM, `pip show` или имя каталога `*.dist-info`.
 3. **Радиус**: какие секреты, токены, ключи подписи и сессии были доступны процессу (переменные окружения, файлы credentials, метаданные облака, OIDC-токены job).
 4. **Признаки эксфильтрации**: исходящие соединения, DNS, обращения к облачным API от затронутых идентичностей после окна.
 5. **Вторичное распространение**: публиковал ли затронутый CI пакеты, образы или модели, которые теперь тоже под подозрением.
@@ -106,7 +113,7 @@ AI Supply Chain Compromise: в окружение попал сторонний 
 
 1. Заблокировать вредоносные версии / hash в зеркале и registry proxy; закрепить последнюю чистую версию (для `agent-framework` — `1.26.0`). Проверить readback: запрос вредоносной версии через зеркало отклоняется.
 2. Остановить pipeline, использующие компонент; заморозить публикацию пакетов, образов и моделей из затронутых job.
-3. Изолировать затронутые хосты и раннеры сетью; эфемерные раннеры не переиспользовать.
+3. Изолировать затронутые хосты и раннеры сетью; эфемерные раннеры не переиспользовать. **Порядок важен.** Для семейства, к которому относят AI Hulud, в ранних отчётах описан обработчик, стирающий домашний каталог при отзыве токена. Сначала изолировать машину и сохранить evidence, затем отзывать — с другой, чистой машины. Изоляция занимает минуты; откладывать ротацию на часы нельзя.
 4. **Отозвать и ротировать** все секреты, доступные процессу в окне экспозиции: у issuer, с deny-тестом старого значения. Удаление пакета не отзывает украденное.
 5. Уведомить CISO, владельцев затронутых систем, DevSecOps; при ПДн — DPO.
 
@@ -131,7 +138,7 @@ AI Supply Chain Compromise: в окружение попал сторонний 
 ### 5.1. Eradication (дни 1-5)
 
 1. Пересобрать затронутые образы и окружения с нуля из чистых lock-файлов; не «удалять пакет» на живом хосте — `.pth` и фоновые процессы могли остаться.
-2. Проверить персистентность: cron / systemd units, изменённые site-packages, добавленные SSH-ключи, новые OAuth-приложения и deploy keys.
+2. Проверить персистентность: cron / systemd units, `pam_exec` в конфигурации PAM, `*.pth` и посторонние модули в site-packages (для `adalflow` — `_adlrt.py`, `zzzz_adlrt.pth`, `/usr/lib/adl/`, unit `dbus-session-helper`), hooks и MCP в пользовательских настройках ассистентов, добавленные SSH-ключи, новые OAuth-приложения и deploy keys.
 3. Пересмотреть артефакты, опубликованные затронутым pipeline за окно экспозиции; при сомнении — отозвать подпись и перевыпустить.
 4. Устранить корневую причину у себя: прямой доступ к публичному индексу, отсутствие hash-pinning, секреты в job установки, автозапуск конфигурации репозитория.
 
@@ -212,5 +219,5 @@ AI Risk Committee + юр. служба
 - [IR-01 Data Poisoning](IR-01-data-poisoning.md), [IR-04 Agentic Breach](IR-04-agentic-breach.md)
 - [opa/supply-chain.rego](../opa/supply-chain.rego)
 - [siem/sigma/ml-05-python-startup-hook.yml](../siem/sigma/ml-05-python-startup-hook.yml)
-- MITRE ATLAS 2026.11: AML.T0010 Supply Chain Compromise, AML.T0148 Embed Malicious Code in AI Artifacts, AML.T0018 Manipulate AI Model Artifact.
+- MITRE ATLAS 2026.12: AML.T0010 Supply Chain Compromise, AML.T0011.001 Malicious Package, AML.T0148 Embed Malicious Code in AI Artifacts, AML.T0018 Manipulate AI Model Artifact.
 - OWASP LLM Top 10 2025: LLM03 Supply Chain; OWASP Agentic 2026: ASI04 Agentic Supply Chain Vulnerabilities.

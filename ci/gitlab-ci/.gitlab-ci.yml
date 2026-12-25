@@ -116,8 +116,8 @@ ml-gate:
   before_script:
     - apt-get update && apt-get install -y jq curl
     - bash ci/scripts/install-opa.sh /tmp/mlsec-opa
-    - curl -fsSL -o /usr/local/bin/cosign https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-linux-amd64
-    - echo "${COSIGN_SHA256:?approved cosign v3.1.6 checksum required}  /usr/local/bin/cosign" | sha256sum -c -
+    - curl -fsSL -o /usr/local/bin/cosign https://github.com/sigstore/cosign/releases/download/v3.1.7/cosign-linux-amd64
+    - echo "${COSIGN_SHA256:?approved cosign v3.1.7 checksum required}  /usr/local/bin/cosign" | sha256sum -c -
     - chmod +x /usr/local/bin/cosign
   script:
     - python scripts/build_opa_input.py --model artifacts/model/ --reports reports/ --out model-input.json

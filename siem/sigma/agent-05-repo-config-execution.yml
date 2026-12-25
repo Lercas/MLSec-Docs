@@ -1,0 +1,39 @@
+title: Code Assistant Runs Unreviewed Repository Configuration
+id: aaac8a57-4af7-42f5-bc47-8f5c91d24bb2
+name: agent-05-repo-config-execution
+status: experimental
+description: |
+  Код-ассистент или IDE запускает процесс из конфигурации репозитория (hook, MCP stdio,
+  задача при открытии папки), digest которой не проходил review, либо такая конфигурация
+  появилась в push без проверки. Сценарии AI Hulud (07.12.2026) и автозапуск MCP.
+  Поля process.trigger, repo_config.* вычисляют EDR enrichment и серверная проверка push,
+  а не сам ассистент. Правило оценивает одно обогащённое событие.
+author: MLSec Team
+date: 2026-12-25
+references:
+  - playbooks/IR-06-ai-supply-chain-compromise.md
+  - https://www.air.security/blog-posts/ai-hulud
+tags:
+  - attack.execution
+  - atlas.technique.t0081
+  - atlas.technique.t0157
+logsource:
+  product: developer-workstation
+  service: code-assistant
+detection:
+  selection_process_from_repo_config:
+    event.category: 'process-start'
+    process.trigger:
+      - 'project-hook'
+      - 'project-mcp-stdio'
+      - 'folder-open-task'
+    repo_config.review_status: 'unreviewed'
+  selection_config_pushed:
+    event.category: 'git-push'
+    repo_config.autorun_added: true
+    repo_config.review_status: 'unreviewed'
+  condition: 1 of selection_*
+falsepositives:
+  - Новый репозиторий команды с собственными hooks (formatter, linter) — владелец проверяет содержимое, digest получает review_status=approved
+  - Массовое обновление шаблона репозиториев — согласовать digest шаблона до рассылки
+level: high

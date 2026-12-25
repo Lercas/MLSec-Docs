@@ -285,11 +285,28 @@
 - Инструменты проверки (как проверить DLP, как проверить logs, как проверить AI-BOM)
 - Red flags
 
+<a id="gotovye-materialy-k-modulam"></a>
+
+#### Готовые материалы к модулям
+
+Добавлено 25.12.2026. Порядок прохождения по ролям — [маршруты обучения](guides/learning-path.md).
+
+| Модуль | Что взять |
+|---|---|
+| 1. Введение для всех | [Готовое занятие](guides/ai-literacy-kit.md): план ведущего и десять случаев |
+| 2. Руководители | Случаи 5, 7 и 8 из занятия; [сценарий 1](templates/TABLETOP-SCENARIOS.md) в сокращённом виде |
+| 3. Разработчики | [lab-01, lab-02, lab-04](examples/labs/README.md); скрипт из [главы 20, §8.4](20-code-assistants-security.md) |
+| 4. Data scientist | [lab-03, lab-05, lab-06](examples/labs/README.md) |
+| 5. Security, IR | [lab-07](examples/labs/README.md), [сценарии 6–8](templates/TABLETOP-SCENARIOS.md), [сценарий S10](guides/red-team-exercises.md) |
+| 6. Юристы | [Глава 18](18-ru-compliance-deep.md), [шаблоны уведомлений](templates/regulator-notifications/README.md), сценарий 1 |
+| 7. Топ-менеджмент | [executive/](executive/README.md), inject 3 из сценария 6 |
+| 8. Аудит | [Глава 36](36-ai-agents-production-checklist.md) и вопросы к ней |
+
 <a id="14-formy-dostavki"></a>
 
 ### 1.4 Формы доставки
 
-Длительности модулей и cadence ниже — пример внутренней программы. Они не выводятся из закона и подбираются под роль, сценарии и риск. Для применимых EU providers/deployers актуальное разъяснение [Еврокомиссии по Article 4](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers) описывает меры поддержки AI literacy с учётом контекста, а не гарантированный уровень знаний каждого человека или обязательную annual certification. Проверено 13.11.2026.
+Длительности модулей и cadence ниже — пример внутренней программы. Они не выводятся из закона и подбираются под роль, сценарии и риск. Статья 4 EU AI Act с 27.07.2026 действует в новой редакции ([Регламент 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)): providers и deployers принимают меры, которые поддерживают AI literacy персонала с учётом опыта, роли и контекста, но не обязаны гарантировать определённый уровень каждого человека (сверено с текстом 25.12.2026). Разъяснение [Еврокомиссии по Article 4](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers) также не требует обязательной annual certification; проверено 13.11.2026.
 
 - Онлайн-курс (self-paced) с обязательным прохождением в первые 30 дней при найме
 - Живые воркшопы раз в квартал для технических ролей

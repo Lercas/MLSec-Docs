@@ -57,8 +57,8 @@ mlsec:data-gate:
 mlsec:model-gate:
   extends: .mlsec-security-gate-base
   script:
-    - curl -fsSL -o /usr/local/bin/cosign https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-linux-amd64
-    - echo "${COSIGN_SHA256:?approved cosign v3.1.6 checksum required}  /usr/local/bin/cosign" | sha256sum -c -
+    - curl -fsSL -o /usr/local/bin/cosign https://github.com/sigstore/cosign/releases/download/v3.1.7/cosign-linux-amd64
+    - echo "${COSIGN_SHA256:?approved cosign v3.1.7 checksum required}  /usr/local/bin/cosign" | sha256sum -c -
     - chmod +x /usr/local/bin/cosign
     - python scripts/build_opa_input.py --model artifacts/model/ --reports reports/ --out model-input.json
     - /tmp/mlsec-opa eval -d opa/model-deployment.rego -d "${OPA_TRUST_DATA:?trusted verifier data file required}" -i model-input.json "data.ml.deployment.allow" > gate.json

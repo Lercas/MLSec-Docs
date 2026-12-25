@@ -68,6 +68,15 @@ def main():
     cred = {"event.category": "process-file-access", "file.credential_store": True}
     check("ml-05-python-startup-hook", "install-reads-credentials", cred | {"process.parent.role": "package-install"}, True)
     check("ml-05-python-startup-hook", "cli-reads-credentials", cred | {"process.parent.role": "interactive-shell"}, False)
+    # agent-05: unreviewed repository config fires on execution or push; approved digests and user commands do not.
+    start = {"event.category": "process-start", "repo_config.review_status": "unreviewed"}
+    for trigger in ["project-hook", "project-mcp-stdio", "folder-open-task"]:
+        check("agent-05-repo-config-execution", f"{trigger}-unreviewed", start | {"process.trigger": trigger}, True)
+    check("agent-05-repo-config-execution", "hook-approved", start | {"process.trigger": "project-hook", "repo_config.review_status": "approved"}, False)
+    check("agent-05-repo-config-execution", "user-command", start | {"process.trigger": "user-command"}, False)
+    push = {"event.category": "git-push", "repo_config.review_status": "unreviewed"}
+    check("agent-05-repo-config-execution", "autorun-pushed", push | {"repo_config.autorun_added": True}, True)
+    check("agent-05-repo-config-execution", "ordinary-push", push | {"repo_config.autorun_added": False}, False)
     print(json.dumps({"converted_sigma_rules": len(rules), "synthetic_cases": cases, "limits": "AST replay only; no field pipeline, rolling aggregation, Splunk/KUMA execution or SOAR action tested"}, ensure_ascii=False, indent=2))
 
 

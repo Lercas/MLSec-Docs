@@ -2,7 +2,7 @@
 
 # SIEM правила для ML/AI-инцидентов
 
-> Версия: 1.3 · Проверено 2026-12-01 (добавлено ml-05; предыдущая проверка — 2026-11-13)
+> Версия: 1.4 · Проверено 2026-12-25 (добавлено agent-05, пути токенов AI-агентов для ml-05; предыдущая проверка — 2026-12-01)
 
 Экспериментальные правила и заготовки ML-детектирования. Нужны local field mapping, enrichment и replay на событиях своей платформы:
 
@@ -27,6 +27,7 @@
 | agent-01 | Agent Destructive Action без HITL | [sigma/agent-01-destructive-action.yml](sigma/agent-01-destructive-action.yml) | [splunk/agent-01-destructive-action.spl](splunk/agent-01-destructive-action.spl) | [kuma/agent-01-destructive-action.xml](kuma/agent-01-destructive-action.xml) | [IR-04](../playbooks/IR-04-agentic-breach.md) |
 | agent-02 | Agent Tool Abuse (скачок tool calls) | [sigma/agent-02-tool-abuse.yml](sigma/agent-02-tool-abuse.yml) | [splunk/agent-02-tool-abuse.spl](splunk/agent-02-tool-abuse.spl) | [kuma/agent-02-tool-abuse.xml](kuma/agent-02-tool-abuse.xml) | [IR-04](../playbooks/IR-04-agentic-breach.md) |
 | agent-03 | Agent Egress Anomaly | [sigma/agent-03-egress-anomaly.yml](sigma/agent-03-egress-anomaly.yml) | [splunk/agent-03-egress-anomaly.spl](splunk/agent-03-egress-anomaly.spl) | [kuma/agent-03-egress-anomaly.xml](kuma/agent-03-egress-anomaly.xml) | [IR-04](../playbooks/IR-04-agentic-breach.md) |
+| agent-05 | Код-ассистент исполняет непроверенную конфигурацию репозитория (hook, MCP stdio, задача при открытии папки) | [sigma/agent-05-repo-config-execution.yml](sigma/agent-05-repo-config-execution.yml) | [splunk/agent-05-repo-config-execution.spl](splunk/agent-05-repo-config-execution.spl) | [kuma/agent-05-repo-config-execution.xml](kuma/agent-05-repo-config-execution.xml) | [IR-06](../playbooks/IR-06-ai-supply-chain-compromise.md) |
 | shadow-01 | Shadow AI: external LLM domain | [sigma/shadow-01-external-llm.yml](sigma/shadow-01-external-llm.yml) | [splunk/shadow-01-external-llm.spl](splunk/shadow-01-external-llm.spl) | [kuma/shadow-01-external-llm.xml](kuma/shadow-01-external-llm.xml) | [IR-05](../playbooks/IR-05-shadow-ai-leak.md) |
 | shadow-02 | Shadow AI: SaaS AI tool через SSO | [sigma/shadow-02-saas-ai-tool.yml](sigma/shadow-02-saas-ai-tool.yml) | [splunk/shadow-02-saas-ai-tool.spl](splunk/shadow-02-saas-ai-tool.spl) | [kuma/shadow-02-saas-ai-tool.xml](kuma/shadow-02-saas-ai-tool.xml) | [IR-05](../playbooks/IR-05-shadow-ai-leak.md) |
 | shadow-03 | API-ключ LLM-провайдера в коде | [sigma/shadow-03-api-key-in-repo.yml](sigma/shadow-03-api-key-in-repo.yml) | [splunk/shadow-03-api-key-in-repo.spl](splunk/shadow-03-api-key-in-repo.spl) | [kuma/shadow-03-api-key-in-repo.xml](kuma/shadow-03-api-key-in-repo.xml) | [IR-05](../playbooks/IR-05-shadow-ai-leak.md) |
@@ -41,7 +42,8 @@
 | [agent-04 Sigma](sigma/agent-04-outcome-unknown.yml) / [SPL](splunk/agent-04-outcome-unknown.spl) | Reconciler публикует overdue unknown effect после timeout/cancel; необходимо readback целевой системы, не blind retry |
 | `agent-02`, `ml-03` Sigma | `calls_per_minute`, RPS/entropy/pattern scores и 24h counters вычисляет upstream. Condition оценивает **одно** enrichment-событие, а не автоматически коррелирует историю |
 | `llm-02` | Pre-guard allow + post-DLP block означает несогласованность защит. Если DLP успел заблокировать доставку, факта утечки ещё нет; нужны stream/tool/egress evidence |
-| `ml-05` | `diff.new_startup_hook` / `diff.review_status` формирует CI-шаг, сравнивающий wheel с предыдущей одобренной версией (новые `.pth`, `sitecustomize`, `usercustomize`); `package.advisory_type` — сверка версии с OSV / GHSA в registry proxy; `file.credential_store` — enrichment EDR по списку путей (`~/.azure`, `~/.aws`, `~/.config/gh`, `~/.docker/config.json`, `~/.kube/config`). Без этих шагов правило молчит: это coverage gap, а не отсутствие компрометации |
+| `ml-05` | `diff.new_startup_hook` / `diff.review_status` формирует CI-шаг, сравнивающий wheel с предыдущей одобренной версией (новые `.pth`, `sitecustomize`, `usercustomize`); `package.advisory_type` — сверка версии с OSV / GHSA в registry proxy; `file.credential_store` — enrichment EDR по списку путей (`~/.azure`, `~/.aws`, `~/.config/gh`, `~/.docker/config.json`, `~/.kube/config`; с 25.12.2026 добавить токены AI-агентов, которые собирал `pymilvus` 3.0.6: `~/.claude`, `~/.claude.json`, `~/.codex`, `~/.gemini/oauth_creds.json`, `~/.openclaw`). Код в `__init__.py`, исполняемый при импорте, правило по новому `.pth` не увидит — его ловят только advisory и чтение credentials. Без этих шагов правило молчит: это coverage gap, а не отсутствие компрометации |
+| `agent-05` | `process.trigger` — enrichment EDR по дереву процессов ассистента / IDE; `repo_config.review_status` — сверка SHA-256 файла с перечнем из защищённой ветки; `repo_config.autorun_added` — серверная проверка push. Скрипт проверки — [глава 20, §8.4](../20-code-assistants-security.md). Правило Cursor с `alwaysApply` — текстовая инструкция: дочерний процесс появится, только если агент её выполнит |
 | `ml-02`, `ml-03`, `ml-04` | Drift, похожий querying и большой GetObject — гипотезы, не доказательство poisoning/extraction/exfiltration; проверяются разрешённый контекст и целевой эффект |
 
 ID Sigma теперь UUID; прежние человекочитаемые ID сохранены в `name`, именах файлов и SPL detection. При импорте обновите внешние ссылки на UUID, чтобы не задвоить alert rules. Таксономические tags из ранних примеров не подтверждают актуальность MITRE/OWASP mapping: закрепите редакцию в локальном detection catalog.
@@ -90,7 +92,7 @@ sigma convert -t splunk siem/sigma/ml-03-extraction-pattern.yml
 
 ### Проверка эффекта, unknown и recovery
 
-Локальная проверка формы всех Sigma и 50 synthetic cases (approval/reconciliation, полная таблица 3-of-5 и пары ml-05):
+Локальная проверка формы всех Sigma и 57 synthetic cases (approval/reconciliation, полная таблица 3-of-5, пары ml-05 и agent-05):
 
 ```bash
 uv run --no-project --with pysigma --with pysigma-backend-splunk python siem/tests/synthetic_replay.py
@@ -113,4 +115,4 @@ Alert хранит redacted evidence и IDs. При response не повторя
 - [playbooks/](../playbooks/): процедуры реагирования на каждое срабатывание.
 - [Глава 06. Operations Platform](../06-stage4-operations-platform.md): мониторинг и метрики.
 - [Глава 15. AI Incident Response](../15-ai-incident-response.md).
-- [Глава 23. MITRE ATLAS RU](../23-mitre-atlas-ru.md): маппинг на закреплённый снимок MITRE ATLAS (content 2026.11). Tags `atlas.technique.*` в ранних правилах сверяйте с ним: с 2026.11 изменился смысл AML.T0018.000.
+- [Глава 23. MITRE ATLAS RU](../23-mitre-atlas-ru.md): маппинг на закреплённый снимок MITRE ATLAS (content 2026.12). Tags `atlas.technique.*` в ранних правилах сверяйте с ним: с 2026.11 изменился смысл AML.T0018.000, с 2026.12 тактика AML.TA0007 называется Stealth, а ослабление защиты вынесено в AML.TA0016.

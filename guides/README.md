@@ -2,7 +2,7 @@
 
 # Guides: Дополнительные практические руководства
 
-> **Версия**: 1.0 · **Дата**: 2026-04-22
+> **Версия**: 1.1 · **Дата**: 2026-12-25
 
 Набор пошаговых руководств для специфических задач MLSec, которые выходят за рамки основной документации и чаще всего запрашиваются отдельно.
 
@@ -15,6 +15,8 @@
 | [cloud-to-onprem-migration.md](cloud-to-onprem-migration.md) | CTO, ML Lead, SecOps | ~6 месяцев программа |
 | [bug-bounty-ai.md](bug-bounty-ai.md) | CISO, Product Security | Запуск за 3 месяца |
 | [red-team-exercises.md](red-team-exercises.md) | Red Team, MLSec, IR | Сценарная библиотека |
+| [learning-path.md](learning-path.md) | Руководитель обучения, все технические роли | Шесть маршрутов с практикой и критериями зачёта |
+| [ai-literacy-kit.md](ai-literacy-kit.md) | Все сотрудники, ведущий занятия | Одно занятие, 30 минут |
 
 <a id="kogda-ispol_zovat_"></a>
 

@@ -10,7 +10,28 @@
 
 Проверено 13.11.2026: [AI RMF 1.0 / NIST AI 100-1, январь 2023, Core tables 1–4](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf) и [GenAI Profile / NIST AI 600-1, июль 2024](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) — опубликованные документы для добровольного применения. В таблицах ниже описание — сокращённый пересказ outcome; главы и артефакты — **наша реализация**, не перечень инструментов, предписанных NIST. Ни шаблон, ни scanner сами по себе не доказывают достижение outcome.
 
-[SP 2400-102 E2026 от 09.11.2026](https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd) — **Initial Public Draft**, taxonomy атак и mitigations, включая агентный контекст. Используется для research/threat-model review, не как новая редакция RMF, обязательная норма или финальное основание сертификации. Draft-связь в threat register хранится отдельно от final RMF outcome; изменение taxonomy не переносит статус pass между ними.
+[SP 2400-102 E2026 от 09.11.2026](https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd) — **Initial Public Draft** (приём комментариев закрыт 18.12.2026, финальной редакции на 25.12.2026 нет), taxonomy атак и mitigations, включая агентный контекст. Используется для research/threat-model review, не как новая редакция RMF, обязательная норма или финальное основание сертификации. Draft-связь в threat register хранится отдельно от final RMF outcome; изменение taxonomy не переносит статус pass между ними.
+
+<a id="cto-menaetsa-proekt-si-rmf-20-sp-2400-101"></a>
+
+## Что меняется: проект SI RMF 2.0 (SP 2400-101)
+
+Проверено 25.12.2026 по [тексту проекта](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf). NIST 09.12.2026 опубликовал **Initial Public Draft** «Super Intelligence Risk Management Framework (SI RMF 2.0)», который назван преемником AI RMF 1.0. Термин AI заменён на SI вслед за указом от 29.09.2026. Комментарии принимаются до **08.02.2027** на SIframework@nist.gov и будут опубликованы. Документ добровольный; [страница NIST](https://www.nist.gov/itl/ai-risk-management-framework) продолжает размещать RMF 1.0.
+
+**Решение для этой матрицы**: основанием остаётся RMF 1.0. Номера всех 72 подкатегорий в проекте те же, NIST заявляет обратную совместимость с существующими crosswalk и профилями, поэтому таблицы ниже переделывать не нужно. Меняются смысловые акценты:
+
+| Подкатегория | RMF 1.0 | Проект 2.0 | Что проверить в своём профиле |
+|---|---|---|---|
+| GOVERN 4.1 | Критическое мышление и safety-first | «Risk-aware culture» | Не удалять требования safety из внутренней политики только из-за новой формулировки |
+| MAP 4.1 / 4.2 | Риски и контроли компонентов, включая сторонние | Названы модели, данные, benchmarks, инструменты; для контролей — реестр | AI-BOM с инструментами агента и eval-наборами; реестр «компонент → контроль» |
+| MEASURE 3.3 | Сообщения и обжалование | Добавлен override: отмена результата системы учитывается и измеряется | Журнал отмен решений человеком: доля, причина, последствия |
+| MANAGE 1.1 | Продолжать ли разработку / deployment | «Authorizing the system»: допуск и повторный допуск | Условия повторного допуска после смены модели, инструментов или данных |
+| MANAGE 2.4 | Замещение / отключение | Прямо назван вывод из эксплуатации при превышении risk tolerance | Stop-учение и критерий, при котором систему не возвращают |
+| MANAGE 3.2 | Мониторинг pre-trained моделей | Отслеживаются **изменения** pre-trained моделей | Уведомления поставщика о смене версии, закрепление revision |
+
+Среди характеристик доверия появилась «Accurate, with Systematic Error Managed», а раздел о справедливости переписан. Для агентов §3.3 называет ограничения области действий, трассируемый журнал и управление правами (identity management, least privilege); приложение признаёт, что для generative и agentic систем могут понадобиться отдельные руководства. AI 600-1 в проекте не упомянут — судьба GenAI Profile не определена.
+
+**Не делать**: не писать «соответствует SI RMF 2.0», не переносить статусы автоматически, не отказываться от bias-метрик на основании проекта — в РФ и ЕС у них собственные основания.
 
 <a id="govern"></a>
 
@@ -58,8 +79,8 @@
 | Map 3.3 | Границы приложения по capabilities и контексту | [14](../14-model-risk-governance.md) | Intended-use / out-of-scope register |
 | Map 3.4 | Компетентность операторов и practitioners | [10](../10-llm-agent-protection.md) | Обучение, проверка понимания ограничений / oversight |
 | Map 3.5 | Human oversight defined | [10](../10-llm-agent-protection.md), [14](../14-model-risk-governance.md) | HITL policies |
-| Map 4.1 | Legal risks mapped | [18](../18-ru-compliance-deep.md) | [PIA-TEMPLATE](../templates/PIA-TEMPLATE.md) |
-| Map 4.2 | Internal risks mapped | [09](../09-threat-modeling.md) | Threat model |
+| Map 4.1 | Риски технологии и её компонентов, включая сторонние данные / ПО и права на них | [18](../18-ru-compliance-deep.md), [04](../04-stage2-model-operations.md) | [PIA-TEMPLATE](../templates/PIA-TEMPLATE.md), AI-BOM с правами и источниками |
+| Map 4.2 | Внутренние контроли рисков для компонентов, включая сторонние AI-технологии | [09](../09-threat-modeling.md) | Threat model, реестр контролей по компонентам |
 | Map 5.1 | Вероятность / масштаб beneficial и harmful impacts | [09](../09-threat-modeling.md) | STRIDE-AI analysis |
 | Map 5.2 | Взаимодействие с affected parties по impacts | [14](../14-model-risk-governance.md) | Engagement record и пересмотр решения по feedback |
 

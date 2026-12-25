@@ -13,7 +13,7 @@
 - [DATA-CARD-TEMPLATE.md](DATA-CARD-TEMPLATE.md) - шаблон Data Card (EU AI Act ст. 10, 152-ФЗ, ISO/IEC 5259 серия): источники, классы, PII, качество, безопасность датасета, регуляторика.
 - [AI-USE-POLICY-TEMPLATE.md](AI-USE-POLICY-TEMPLATE.md) - AI Use Policy с матрицей K0-K4 × модели, примеры разрешений и запретов.
 - [AI-BOM-EXAMPLE.json](AI-BOM-EXAMPLE.json) - синтетический AI Bill of Materials: CycloneDX 1.5, 2 model-компонента, 2 приложения и 1 evaluation dataset; совместимость и evidence описаны ниже.
-- [TABLETOP-SCENARIOS.md](TABLETOP-SCENARIOS.md) - 5 готовых сценариев штабных учений (prompt injection, RAG poisoning, supply chain LoRA, model extraction, denial of wallet).
+- [TABLETOP-SCENARIOS.md](TABLETOP-SCENARIOS.md) - 8 готовых сценариев штабных учений (prompt injection, RAG poisoning, supply chain LoRA, model extraction, denial of wallet; с 25.12.2026 — вложение агенту, заражённая зависимость, вредоносный skill).
 - [PIA-TEMPLATE.md](PIA-TEMPLATE.md) - шаблон Privacy Impact Assessment для ИИ-обработки по 152-ФЗ.
 - [FSTEK-AUDIT-CHECKLIST.md](FSTEK-AUDIT-CHECKLIST.md) - опросник для внутреннего аудита по Приказу ФСТЭК 21 применительно к ИИ-системам.
 - [regulator-notifications/](regulator-notifications/) - шаблоны уведомлений регуляторов (РКН 152-ФЗ, ГосСОПКА 187-ФЗ, ФинЦЕРТ).

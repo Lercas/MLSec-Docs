@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Illustrative pseudocode, NOT a KUMA resource export/import format.
+     Recreate and validate in your KUMA version. SOAR actions are design intent
+     requiring separate authorization and readback. -->
+<rule>
+  <name>Agent-05 Code Assistant Runs Unreviewed Repository Configuration</name>
+  <id>agent-05-repo-config-execution</id>
+  <severity>high</severity>
+  <type>correlation</type>
+  <description>Процесс запущен из hook, MCP stdio или задачи IDE репозитория без review либо такая конфигурация добавлена push-ем. Runbook: IR-06.</description>
+  <author>MLSec Team</author>
+  <date>2026-12-25</date>
+  <enabled>false</enabled>
+  <selectors>
+    <selector id="process_from_repo_config">
+      <filter><and>
+        <eq field="DeviceEventCategory" value="process-start"/>
+        <or>
+          <eq field="DeviceCustomString1" value="project-hook"/>
+          <eq field="DeviceCustomString1" value="project-mcp-stdio"/>
+          <eq field="DeviceCustomString1" value="folder-open-task"/>
+        </or>
+        <eq field="DeviceCustomString2" value="unreviewed"/>
+      </and></filter>
+    </selector>
+    <selector id="config_pushed">
+      <filter><and>
+        <eq field="DeviceEventCategory" value="git-push"/>
+        <eq field="DeviceCustomString3" value="autorun-added"/>
+        <eq field="DeviceCustomString2" value="unreviewed"/>
+      </and></filter>
+    </selector>
+  </selectors>
+  <conditions>
+    <condition>
+      <any>
+        <selector>process_from_repo_config</selector>
+        <selector>config_pushed</selector>
+      </any>
+    </condition>
+  </conditions>
+  <actions>
+    <action type="create_incident">
+      <severity>high</severity>
+      <category>ML-SUPPLY-CHAIN</category>
+      <playbook>IR-06</playbook>
+    </action>
+    <!-- Design intent only: isolate the host first; revoke tokens after evidence is preserved. -->
+  </actions>
+</rule>

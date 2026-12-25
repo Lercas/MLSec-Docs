@@ -6,7 +6,7 @@
 >
 > Дополнено: 2026-11-13 — границы управления/модельного решения/исполнения, доказательства lifecycle и отдельная оценка customer utility; актуализированы подтверждённые источники и ограничения.
 >
-> **TL;DR**. Сквозная карта MLSec-программы для российской организации 2025-2026 гг.: пятиблочная архитектура жизненного цикла ML расширена сквозными слоями (LLM Gateway, Agentic-контур, Governance, FinOps), закрыта Three Lines of Defense, снабжена KPI/KRI, увязана с OWASP LLM Top 10 2025, OWASP Agentic Top 10 (ASI01-ASI10), NIST AI 600-1 (GenAI Profile), MITRE ATLAS (snapshot v2026.11), EU AI Act, 152/187/242-ФЗ и Приказами ФСТЭК 117/21/31/239.
+> **TL;DR**. Сквозная карта MLSec-программы для российской организации 2025-2026 гг.: пятиблочная архитектура жизненного цикла ML расширена сквозными слоями (LLM Gateway, Agentic-контур, Governance, FinOps), закрыта Three Lines of Defense, снабжена KPI/KRI, увязана с OWASP LLM Top 10 2025, OWASP Agentic Top 10 (ASI01-ASI10), NIST AI 600-1 (GenAI Profile), MITRE ATLAS (snapshot v2026.12), EU AI Act, 152/187/242-ФЗ и Приказами ФСТЭК 117/21/31/239.
 
 <a id="soderjanie"></a>
 
@@ -47,7 +47,7 @@
 
 **Регуляторный слой.** EU AI Act действует с августа 2024: запреты (ст. 5) применяются с февраля 2025, обязательства для провайдеров GPAI с августа 2025 (GPAI Code of Practice опубликован 10.07.2025, добровольный; к нему присоединился ряд крупных провайдеров), после вступления Digital Omnibus on AI 27.07.2026 требования к high-risk Annex III применяются с 02.12.2027, а к Annex I — с 02.08.2028; Art. 50 применяется с 02.08.2026. В РФ продолжает развиваться регулирование ИИ: Национальная стратегия развития ИИ (Указ № 490) обновлена в 2024, экспериментальный правовой режим по 258-ФЗ активно применяется, 716-П Банка России устанавливает требования к системе управления операционным риском в кредитных организациях и банковских группах, а не отдельный универсальный стандарт MRM для всех компаний, ФСТЭК и ФСБ готовят методические рекомендации по защите ИИ-систем для КИИ. В США нельзя считать январский AI Diffusion Rule 2025 действующим без оговорок: [BIS объявил отзыв и неприменение правила в мае 2025](https://www.bis.gov/press-release/department-commerce-rescinds-biden-era-artificial-intelligence-diffusion-rule-strengthens-chip-related); актуальные экспортные ограничения нужно проверять отдельно. Принят ряд штатных законов (Colorado AI Act, Illinois HB3773), на федеральном уровне Executive Order 14179 (январь 2025) отменил предыдущий EO 14110, NIST продолжает публикации серии AI 100/600.
 
-**Стандарты и фреймворки.** Матрицы этой главы используют OWASP LLM Top 10 2025 (LLM01-LLM10); уже опубликована [редакция 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/), перенос покрытия на неё требует отдельной проверки; OWASP Agentic AI Security Project выпустил издание 2026 Top 10 for Agentic Applications (ASI01-ASI10) для автономных систем; [MITRE ATLAS v2026.11 от 27.11.2026](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11) закреплён как snapshot каталога; data format 6.2.0 — версия формата, не версия покрытия контролями. Идентификаторы и применимость угроз сверяются по этому snapshot и [главе 23](23-mitre-atlas-ru.md); NIST AI 600-1 (GenAI Profile) вышел в июле 2024, ISO/IEC 42001:2023 (AIMS) получил промышленное применение, ISO/IEC 23894:2023 обновил руководство по управлению рисками, CSA опубликовала MAESTRO (Multi-Agent Environment Security, Threats, Risks and Outcomes) для мультиагентных сценариев. CycloneDX ML-BOM (актуальная версия спецификации 1.7), Sigstore/cosign стали стандартом подписи контейнеров и моделей.
+**Стандарты и фреймворки.** Матрицы этой главы используют OWASP LLM Top 10 2025 (LLM01-LLM10); уже опубликована [редакция 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/), перенос покрытия на неё требует отдельной проверки; OWASP Agentic AI Security Project выпустил издание 2026 Top 10 for Agentic Applications (ASI01-ASI10) для автономных систем; [MITRE ATLAS v2026.12 от 27.11.2026](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12) закреплён как snapshot каталога; data format 6.2.0 — версия формата, не версия покрытия контролями. Идентификаторы и применимость угроз сверяются по этому snapshot и [главе 23](23-mitre-atlas-ru.md); NIST AI 600-1 (GenAI Profile) вышел в июле 2024, ISO/IEC 42001:2023 (AIMS) получил промышленное применение, ISO/IEC 23894:2023 обновил руководство по управлению рисками, CSA опубликовала MAESTRO (Multi-Agent Environment Security, Threats, Risks and Outcomes) для мультиагентных сценариев. CycloneDX ML-BOM (актуальная версия спецификации 1.7), Sigstore/cosign стали стандартом подписи контейнеров и моделей.
 
 **Угрозы.** Массово фиксируются: prompt injection через внешние документы и веб-контент (indirect PI), атаки на цепочку поставок моделей (backdoor в open-weight, slopsquatting типосквоттинг галлюцинаций), атаки на MCP-серверы (tool poisoning, описанные Invariant Labs в 2025), атаки на правила для код-ассистентов (Rules File Backdoor, Pillar Security, публикация 18 марта 2025), инциденты с production БД у агентов (кейс Replit Agent, июль 2025). DLP для LLM (анти-эхолик, анти-регургитация, защита system prompt) стал отдельной категорией решений.
 
@@ -106,8 +106,8 @@
     },
     {
       "tag": "ATLAS · 2026",
-      "front": "MITRE ATLAS v2026.11",
-      "subFront": "Snapshot каталога от 28.10.2026, format 6.1.0",
+      "front": "MITRE ATLAS v2026.12",
+      "subFront": "Snapshot каталога от 23.12.2026, format 6.2.0",
       "back": "Каталог включает RAG и агентные векторы: AML.T0070 — RAG Poisoning, AML.T0080 — AI Agent Context Poisoning, AML.T0081 — Modify AI Agent Configuration. Применимость определяется системой, а не диапазоном соседних номеров.\n\nКонтроль: связать выбранный ID с asset, attack path, executor/data policy и negative test. Обзор и версии — глава 23; количество записей не является coverage."
     },
     {
@@ -922,7 +922,7 @@ Token flood, Denial-of-Wallet, slopsquatting-расходы и инцидент�
 | Методология | Когда применять | Вход | Выход |
 |---|---|---|---|
 | **STRIDE-AI** | Всегда, базовый минимум | DFD пайплайна, trust boundaries | Матрица угроз STRIDE на каждый компонент |
-| **MITRE ATLAS v2026.11** | Всегда для ML-систем | Архитектура, поверхность атак | Список применимых AML.TA / AML.T IDs по snapshot и границе системы |
+| **MITRE ATLAS v2026.12** | Всегда для ML-систем | Архитектура, поверхность атак | Список применимых AML.TA / AML.T IDs по snapshot и границе системы |
 | **MAESTRO** (CSA) | Для мультиагентных систем | Состав агентов, протоколы взаимодействия | Матрица рисков в многоагентной среде |
 | **LINDDUN** | Для систем с ПДн и приватностью | Типы данных, потоки | Матрица privacy threats |
 | **DREAD** | Для приоритизации | Список угроз | Scoring по Damage/Reproducibility/Exploitability/Affected/Discoverability |
@@ -976,7 +976,7 @@ STRIDE-AI это расширение классического STRIDE для M
 | **OWASP Top 10 for Agentic Applications** | Риски агентских систем | издание 2026 (релиз 09.12.2025) | Десять рисков автономных агентов (ASI01-ASI10) |
 | **OWASP ML Top 10** | Риски классических ML | 2023 | Для CV/табличных/временных моделей |
 | **OWASP AI Security and Privacy Guide** | Общее руководство | 2025 | Privacy + security по lifecycle |
-| **MITRE ATLAS** | База знаний атак | v2026.11; format 6.2.0 | 16 тактик, 137 parent-техник, 98 подтехник, 44 митигации; это объекты каталога, не security coverage |
+| **MITRE ATLAS** | База знаний атак | v2026.12; format 6.2.0 | 17 тактик, 141 parent-техника, 99 подтехник, 44 митигации; это объекты каталога, не security coverage |
 | **MAESTRO (CSA)** | Мультиагенты | 2025 | Risk assessment для мультиагентных сред |
 | **ISO/IEC 42001:2023** | AIMS | 2023 | Система менеджмента ИИ |
 | **ISO/IEC 23894:2023** | Risk management AI | 2023 | Дополнение к ISO 42001 |

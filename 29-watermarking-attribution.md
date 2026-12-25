@@ -7,7 +7,7 @@
 > **Область**: watermarking моделей и output, provenance, C2PA 2.x, Sigstore Model Transparency, ключевое управление
 > **Связи**: [Глава 04](04-stage2-model-operations.md), [Глава 14](14-model-risk-governance.md), [Глава 18](18-ru-compliance-deep.md), [Глава 26](26-multimodal-cv-security.md), [Глава 27](27-voice-ai-security.md), [Глава 28](28-synthetic-data-security.md)
 
-**Дополнение от 01.12.2026**: финальный EU Code of Practice по маркировке AI-контента (§5.3) и наступление срока Art. 111(4) — 02.12.2026.
+**Дополнение от 01.12.2026**: финальный EU Code of Practice по маркировке AI-контента (§5.3) и наступление срока Art. 111(4) — 02.12.2026. **Уточнение от 25.12.2026**: срок наступил; разъяснения Комиссии по Art. 50 опубликованы как [C/2026/6005](https://eur-lex.europa.eu/eli/C/2026/6005/oj/eng), разбор — в [матрице EU AI Act](compliance-matrices/EU-AI-ACT.md).
 
 **Тематическое дополнение от 13.11.2026**: C2PA 2.5, проверка технической валидности и доверия (§9.7), потеря metadata и ограниченность detector (§9.8), приёмка/forensics (§11.5). Версии спецификации, SDK, trust list и detector фиксируются раздельно.
 

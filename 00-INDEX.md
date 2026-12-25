@@ -4,7 +4,7 @@
 
 > **Проект**: Рекомендации по внедрению ML SecOps в российских компаниях
 > **Перспектива**: Служба ИБ внедряет процессы MLSec по корпоративным стандартам
-> **Базовая редакция**: 2026-05-29 · **Тематическая актуализация**: 2026-11-13 (данные и модели, платформа, privacy, агенты, governance, IR, регуляторика и практические примеры)
+> **Базовая редакция**: 2026-05-29 · **Тематическая актуализация**: 2026-11-13 (данные и модели, платформа, privacy, агенты, governance, IR, регуляторика и практические примеры) · **Сверка живых материалов**: 2026-12-25
 
 Для новых threat model ориентируйтесь на [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) и отдельный [Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/). Существующие матрицы с пометкой «2025» относятся к указанной редакции; коды переводятся по [таблице соответствия 2025 → 2026](compliance-matrices/OWASP-LLM-TOP10.md#sootvetstvie-redakzij-2025-2026), для расширенных пунктов с проверкой нового охвата. Сводка ниже описывает покрытие материалов, а не свидетельствует о полном аудите всех глав.
 
@@ -26,8 +26,9 @@
 - [Опросник зрелости MLSec](MATURITY-ASSESSMENT.md) по 10 доменам с evidence, неизвестными и обоснованной неприменимостью.
 - [Одностраничники по ролям](role-cheatsheets/README.md): CISO, ML-engineer, DevOps, Compliance, Developer, FinOps.
 - [Шаблоны](templates/README.md): Threat Model, PIA, AI Use Policy, AI-BOM (пример CycloneDX 1.5), tabletop, ФСТЭК-чеклист и уведомления регуляторам.
-- [Матрицы](compliance-matrices/README.md): OWASP, ATLAS v2026.11, NIST, ISO, EU AI Act и российские требования с отдельной оценкой применимости и свидетельств.
+- [Матрицы](compliance-matrices/README.md): OWASP, ATLAS v2026.12, NIST, ISO, EU AI Act и российские требования с отдельной оценкой применимости и свидетельств.
 - [Примеры агентов](examples/agents/README.md): policy, approval/delegation, память, карантин, схемы событий и локальные fixtures.
+- Обучение: [маршруты по ролям](guides/learning-path.md), [семь лабораторных с автопроверкой](examples/labs/README.md), [готовое занятие для сотрудников](guides/ai-literacy-kit.md), [восемь сценариев учений](templates/TABLETOP-SCENARIOS.md).
 - Архитектурные диаграммы Mermaid: lifecycle, gateway, DLP, kill-switch, IR.
 
 Обновлены Markdown и текстовые примеры. Бинарные экспорты по текущей редакции (02.12.2026): [executive/board-deck-2026-12.pptx](executive/board-deck-2026-12.pptx), [executive/roi-calculator-2026-12.xlsx](executive/roi-calculator-2026-12.xlsx), [MATURITY-ASSESSMENT-2026-12.xlsx](MATURITY-ASSESSMENT-2026-12.xlsx). Файлы без суффикса даты — исторические (апрель 2026) и новой редакции не соответствуют.
@@ -57,12 +58,12 @@
 | 15 | [AI Incident Response, Forensics, Tabletop](15-ai-incident-response.md) | Классификация инцидентов, плейбуки, траектория агента, отзыв полномочий, forensics и проверка восстановления |
 | 16 | [ML Attack Atlas: RAG, Multimodal, Fine-tuning](16-ml-attacks-rag-multimodal.md) | Extraction, inversion, MIA, RAG security, мультимодальные атаки, adapter supply chain |
 | 17 | [Privacy Enhancing Technologies (PET)](17-privacy-enhancing-tech.md) | Differential Privacy, Federated Learning, TEE, Homomorphic Encryption, SMPC, data clean rooms |
-| 18 | [Российская специфика, deep dive](18-ru-compliance-deep.md) | 152-ФЗ, 187-ФЗ, ФСТЭК, ЦБ, ГОСТ-крипто, реестр отечественного ПО, маркировка AI-контента |
+| 18 | [Российская специфика, deep dive](18-ru-compliance-deep.md) | 152-ФЗ, 187-ФЗ, ФСТЭК, ЦБ (включая рекомендации 3-МР по ИБ ИИ), ГОСТ-крипто, реестр отечественного ПО, маркировка AI-контента |
 | 19 | [Безопасность обучающей инфраструктуры](19-training-infrastructure.md) | GPU-кластеры, distributed training, защита checkpoint-ов, supply chain, multi-tenant |
-| 20 | [Безопасность код-ассистентов](20-code-assistants-security.md) | Copilot, Cursor, Claude Code, Codex, gateway, DLP, background runs, доверие к rules/hooks и разделение CI-полномочий |
+| 20 | [Безопасность код-ассистентов](20-code-assistants-security.md) | Copilot, Cursor, Claude Code, Codex, gateway, DLP, background runs, доверие к rules/hooks, допуск agent skills и разделение CI-полномочий |
 | 21 | [Люди и процесс: AI Literacy, Decommissioning, Bug Bounty](21-people-process.md) | Программа обучения по ролям, снятие моделей с эксплуатации, bug bounty для AI |
 | 22 | [FinOps для ИИ и LLM](22-finops-ai.md) | Unit economics, общий бюджет агентного запуска, резервирование, cache/routing, стоимость принятой задачи и denial of wallet |
-| 23 | [MITRE ATLAS на русском](23-mitre-atlas-ru.md) | ATLAS v2026.11: точные ID, тактики, митигации, типы case studies и миграция закреплённого снимка |
+| 23 | [MITRE ATLAS на русском](23-mitre-atlas-ru.md) | ATLAS v2026.12: точные ID, тактики, митигации, типы case studies и миграция закреплённого снимка |
 | 24 | [Безопасность векторных БД](24-vector-db-security.md) | Inversion, poisoning, cross-tenant, RLS, актуальность ACL, cache и проверка полноты ANN retrieval |
 | 25 | [PromptOps](25-prompt-ops.md) | Промпты как код: registry, версионирование, review, CI/CD, изоляция Vault, canary detector и границы защиты от exfiltration |
 | 26 | [Мультимодальность и CV](26-multimodal-cv-security.md) | Prompt injection через изображение, adversarial patches, OCR-атаки, deepfake, face-ID |
@@ -192,9 +193,10 @@
 | OWASP LLM Top 10 (2025) | 09, 10, 11, 13, 16, 20 |
 | OWASP GenAI LLM Top 10 (2026; отдельная редакция) | README, матрица OWASP; без автоматического переноса кодов 2025 |
 | OWASP Agentic AI Top 10 | 10, 13, 15 |
-| MITRE ATLAS v2026.11 | 09, 13, 15, 16, 21, 23; матрица ATLAS |
+| MITRE ATLAS v2026.12 | 09, 13, 15, 16, 21, 23; матрица ATLAS |
 | STRIDE, STRIDE-AI | 09, 11, 16 |
 | NIST AI RMF 1.0 | 01, 02, 13, 14, 21 |
+| NIST SP 2400-101 (SI RMF 2.0, Initial Public Draft, 09.12.2026) | [Матрица NIST](compliance-matrices/NIST-AI-RMF.md); проект преемника RMF 1.0, не основание для заявлений о соответствии |
 | NIST AI 600-1, GenAI Profile (дополнение к RMF 1.0) | 31, тематическая актуализация источников |
 | NIST SP 2400-102e2026 (Initial Public Draft, 09.11.2026) | 09, 10, 31–36; проект документа, не окончательный стандарт |
 | OWASP Securing Agentic Applications V2 | 31–36; руководство отдельно от таксономии ASI и протокола ACS |
@@ -214,6 +216,7 @@
 | ГОСТ Р 57580 (ЦБ РФ) | 13, 18 |
 | ГОСТ Р 71476-2024 | 13 |
 | Приказы ФСТЭК 117 (ранее 17), 21, 31, 239 | 13, 18 |
+| Методические рекомендации ЦБ 3-МР от 16.06.2026 (ИБ при разработке и применении ИИ; необязательные) | 13, 18 (§4.8); [industries/banking.md](industries/banking.md) |
 | Положения ЦБ 716-П, 850-П (ранее 787-П); историческое письмо 240-Т | 13, 14, 15, 18; разные статус и область применения |
 | Приказ ФСБ 378 (СКЗИ) | 17, 18 |
 | CycloneDX AI/ML-BOM (пример шаблона — 1.5) | 14; BOM не заменяет реестр AI-систем |

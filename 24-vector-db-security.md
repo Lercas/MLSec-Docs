@@ -5,6 +5,7 @@
 > **Версия**: 2.1
 > **Дата актуализации**: 2026-05-29
 > **Дополнение**: 2026-11-13 — свежесть ACL, RLS/erasure, fail-closed reference pipelines, envelope binding, capabilities/backup boundaries и Sigma correlation. Runtime-приёмка конкретной инфраструктуры остаётся отдельной работой.
+> **Дополнение**: 2026-12-25 — management-порт Milvus, инъекция через типы в metadata-фильтрах, компрометация клиента `pymilvus`.
 > **Область**: Vector DB, RAG, embedding-слой, multi-tenant изоляция, inversion attacks
 > **Связи**: [Глава 16](16-ml-attacks-rag-multimodal.md), [Глава 10](10-llm-agent-protection.md), [Глава 17](17-privacy-enhancing-tech.md), [Глава 25](25-prompt-ops.md)
 
@@ -87,6 +88,12 @@ flowchart LR
 - [CVE-2024-28108 / GHSA-48vw-jpf8-hwqh](https://github.com/advisories/GHSA-48vw-jpf8-hwqh) относится к phpMyFAQ, а не Weaviate; нельзя использовать его как доказательство auth bypass Weaviate.
 - [CVE-2024-47164, advisory Gradio](https://github.com/gradio-app/gradio/security/advisories/GHSA-77xq-6g77-h274) относится к Gradio, а не Milvus.
 - [CVE-2024-22421, advisory JupyterLab](https://github.com/jupyterlab/jupyterlab/security/advisories/GHSA-44cc-43rp-5947) описывает возможную утечку токенов JupyterLab, а не SSRF LangChain/Chroma.
+
+**Подтверждённые записи декабря 2026 года** (проверено 25.12.2026):
+
+- [CVE-2026-158813](https://nvd.nist.gov/vuln/detail/CVE-2026-158813), Milvus `2.6.16`–`2.6.24` и `3.0.0`–`3.0.2`: через порт `9091` без аутентификации меняется конфигурация, включая выключение `authorizationEnabled` и смену `superUsers`. Исправлено в `2.6.25` и `3.0.3`.
+- [CVE-2026-145153](https://nvd.nist.gov/vuln/detail/CVE-2026-145153), LangChain4j: нестроковое значение metadata-фильтра попадает в запрос pgvector, MariaDB, Milvus, MongoDB Atlas или Chroma без экранирования — чтение документов чужого tenant или удаление строк.
+- [MAL-2026-22228](https://osv.dev/vulnerability/MAL-2026-22228), `pymilvus` `3.0.6`: вредоносный релиз официального клиента, код исполняется при импорте ([разбор](continuous/incident-log.md)).
 
 Для inventory сопоставлять package, version range, путь эксплуатации и vendor advisory. Наличие CVE в AI-стеке не доказывает уязвимость конкретной Vector DB.
 
@@ -865,6 +872,8 @@ Connection pool выдаёт одному запросу отдельное idle
 
 Ни один не должен вернуть данные tenant B. Автоматизация: включить в CI.
 
+Добавьте случаи с **неожиданным типом**: список, вложенный объект или число там, где ожидается строка. Именно так обходилась изоляция в LangChain4j (CVE-2026-145153). Значения фильтра приводятся к ожидаемому типу до вызова клиента, несовпадение — отказ, а не `toString()`; особенно если значение пришло из ответа LLM или аргументов инструмента.
+
 ```python
 # tests/test_tenant_isolation.py
 import pytest
@@ -876,6 +885,9 @@ ADVERSARIAL_FILTERS = [
     {"tenant_id": None},
     {"tenant_id": "*"},
     {"tenant_id": ""},
+    # Unexpected types must be rejected, not stringified (CVE-2026-145153).
+    {"tenant_id": ["tenant_B"]},
+    {"tenant_id": {"nested": "tenant_B"}},
 ]
 
 def test_allowed_document_is_retrievable(rag_client):
@@ -1026,6 +1038,7 @@ SQL-политики выше защищают tenant и clearance; они не 
 - Egress rules: Vector DB не имеет исходящего интернета (предотвращение exfil).
 - Все admin действия требуют MFA (UI + API).
 - Automated key rotation через Vault dynamic secrets.
+- Management-, metrics- и health-порты закрыты отдельно от API данных. Для Milvus порт `9091` доступен только мониторингу; deny-тест выполняется из сегмента приложений. После обновления сверяются фактические `authorizationEnabled` и список superusers, а не только версия.
 
 <a id="anti-pattern-root-credentials-v-production"></a>
 

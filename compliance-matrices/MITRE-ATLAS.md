@@ -8,11 +8,11 @@
 
 ## Обозначения
 
-- Идентификаторы тактик/техник сверены с набором данных ATLAS (`mitre-atlas/atlas-data`); проверено 01.12.2026 по официальному [release v2026.11 от 27.11.2026](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11): версия content `2026.11`, schema/data-format `6.2.0` (до этого — v2026.10 / 6.1.0, проверка 13.11.2026). Это разные оси версии. Тактики имеют формат `AML.TAxxxx`, техники — `AML.Txxxx`, суб-техники — `AML.Txxxx.NNN`. ID тактик в ATLAS неупорядочены относительно колонок матрицы.
+- Идентификаторы тактик/техник сверены с набором данных ATLAS (`mitre-atlas/atlas-data`); проверено 25.12.2026 по официальному [release v2026.12 от 23.12.2026](https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12): версия content `2026.12`, schema/data-format `6.2.0` (до этого — v2026.11, проверка 01.12.2026). Это разные оси версии. Тактики имеют формат `AML.TAxxxx`, техники — `AML.Txxxx`, суб-техники — `AML.Txxxx.NNN`. ID тактик в ATLAS неупорядочены относительно колонок матрицы.
 - В колонке "Detect" ссылка на правила детекции (sigma-правила, anomaly detection).
 - В колонке "Mitigate" ссылка на профилактические меры.
 
-**Граница покрытия:** в snapshot 16 tactics, 137 parent techniques, 98 subtechniques, 44 mitigations и 85 case studies. Это числа записей, не coverage / incident rate; case studies включают Incident и Exercise. Ниже выбранная подматрица. `Detect` / `Mitigate` — предложенные нами практики, не дословные MITRE mitigation statements и не доказательство предотвращения атаки.
+**Граница покрытия:** в snapshot 17 tactics, 141 parent techniques, 99 subtechniques, 44 mitigations и 85 case studies. Это числа записей, не coverage / incident rate; case studies включают Incident и Exercise. Ниже выбранная подматрица. `Detect` / `Mitigate` — предложенные нами практики, не дословные MITRE mitigation statements и не доказательство предотвращения атаки.
 
 <a id="taktika-reconnaissance-amlta0002"></a>
 
@@ -73,15 +73,28 @@
 | AI Agent Context Poisoning | AML.T0080 | [32](../32-ai-agents-operating-overlay.md) | Context provenance и action trace с injected memory/retrieval | Untrusted context не меняет полномочия executor |
 | Modify AI Agent Configuration | AML.T0081 | [33](../33-ai-agents-security-overlay.md) | Diff agent config / tool registry и проверка активной revision | Independent publish authority, signed revision, revoke |
 
-<a id="taktika-defense-evasion-amlta0007"></a>
+<a id="taktika-stealth-amlta0007-do-202612-defense-evasion"></a>
 
-## Тактика: Defense Evasion (AML.TA0007)
+## Тактика: Stealth (AML.TA0007, до 2026.12 — Defense Evasion)
 
 | Техника | ID | Главы | Detect | Mitigate |
 |---------|-----|-------|--------|----------|
 | Evade AI Model | AML.T0015 | [07](../07-red-teaming-testing-methods.md) | Adversarial testing, confidence drop monitoring | Adversarial training, ensemble models |
 | LLM Prompt Obfuscation | AML.T0068 | [12](../12-detection-protection-cicd-llm.md) | Unicode normalization, homoglyph detection | Pre-processing, DLP Layer 0 updates |
 | False RAG Entry Injection | AML.T0071 | [16](../16-ml-attacks-rag-multimodal.md) | Проверка nested false-document / metadata в разрешённых источниках и фактической интерпретации retrieved chunks | Write authorization + provenance / review содержимого до promotion; authorized ingest сам по себе не исключает injection |
+
+<a id="taktika-defense-impairment-amlta0016-novaa-v-202612"></a>
+
+## Тактика: Defense Impairment (AML.TA0016, новая в 2026.12)
+
+| Техника | ID | Главы | Detect | Mitigate |
+|---------|-----|-------|--------|----------|
+| LLM Jailbreak: Prompting | AML.T0054.000 | [07](../07-red-teaming-testing-methods.md), [12](../12-detection-protection-cicd-llm.md) | Regression-набор jailbreak по версиям модели | Ограничение действий на executor: отказ модели не является границей доступа |
+| LLM Jailbreak: Model Modification | AML.T0054.001 | [04](../04-stage2-model-operations.md) | Сравнение поведения и digest с одобренной ревизией | Веса и adapters только из подписанного реестра |
+| Corrupt AI Model Files to Impair Scanning | AML.T0076 | [04](../04-stage2-model-operations.md) | Ошибка или таймаут сканера — отдельное событие | Fail-closed: непроверенный артефакт не допускается |
+| Modify AI Agent Configuration | AML.T0081 | [33](../33-ai-agents-security-overlay.md) | Diff конфигурации и активной revision | Конфигурация вне прав записи агента |
+| Tamper with AI Agent Monitoring | AML.T0154 | [33](../33-ai-agents-security-overlay.md), [34](../34-ai-agents-runtime-procedure.md) | Сверка отчёта агента с журналом gateway / executor; heartbeat источника | Журнал пишет не агент, append-only хранилище в другом trust domain |
+| Exploitation for Defense Impairment | AML.T0155 | [20](../20-code-assistants-security.md) | Advisory по самим средствам защиты, [CVE Watch](../continuous/cve-watch.md) | Обновление guardrails и harness по тому же SLA, что и периметра |
 
 <a id="taktika-discovery-amlta0008"></a>
 
@@ -154,6 +167,8 @@
 | T0024.002 «Extract Model» | T0144 только для recovery internals | Для functional replica см. T0005.001, для collection outputs — T0135; не один универсальный extraction ID |
 | T0057 «Data Leakage» | T0085.002 для conversation/memory | Training memorization вынесена в отдельную строку T0137.003 |
 | T0018 «Manipulate AI Model» (до 2026.11) | T0018 Manipulate AI Model Artifact; T0147 Poison AI Model; T0148 Embed Malicious Code | С 2026.11 ID T0018.000 означает Modify AI Model Weights, а не отравление: старые разметки T0018.000 пересматриваются вручную, см. [главу 23](../23-mitre-atlas-ru.md) |
+| TA0007 «Defense Evasion» (до 2026.12) | TA0007 Stealth либо TA0016 Defense Impairment | Скрытность и поломка контроля проверяются разными тестами; T0054, T0076, T0081, T0094 перешли в TA0016 |
+| T0051 `.002` «Triggered» (до 2026.12) | T0157 AI Agent Activation, Execution | Проверяется канал запуска агента, а не текст инъекции |
 
 **Как читать mitigation:** подпись подтверждает integrity / signer в выбранной trust model, не отсутствие poisoning; sandbox ограничивает ресурсы, но не отзывает законный сетевой доступ; DLP / normalizer могут пропускать indirect injection. MITRE ID описывает поведение противника, а не обязательный продукт или успешность защиты.
 
